@@ -1,0 +1,4 @@
+# Plain static site (single index.html + images); no framework, package manager or build step.
+[build]
+  publish = "cromos vieira"
+  command = ""
