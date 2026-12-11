@@ -10251,7 +10251,7 @@ refreshGlobalFeed();
 /* ===== 💹 INVESTIMENTOS: depósitos a prazo + ação =====
    Os dados ficam em /players/<slug>/invest, FORA do save(), para o jogo nunca os sobrescrever.
    Todas as alterações ao saldo são transações sobre o valor atual da Firebase (ETag + retry). */
-var INV_MAX_ACTIVE=3,INV_CAP=1000,INV_MIN=10,INV_FEE=0.02,INV_SLOT=5*60*1000;
+var INV_MAX_ACTIVE=3,INV_CAP=10000,INV_MIN=10,INV_FEE=0.02,INV_SLOT=5*60*1000;
 var INV_TERMS=[{id:"1h",ms:HOUR_MS,pct:1,l:"1 hora"},{id:"6h",ms:6*HOUR_MS,pct:8,l:"6 horas"},{id:"24h",ms:24*HOUR_MS,pct:40,l:"24 horas"}];
 var INV_STOCKS=[{id:"CUQ",name:"Índice Geral",ico:"📈",base:50}];
 var INV_RANGES=[{n:96,l:"8 h"},{n:288,l:"24 h"},{n:864,l:"3 dias"}],invRange=96;
