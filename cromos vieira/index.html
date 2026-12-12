@@ -1187,6 +1187,18 @@ h1{
 .raid-pick{background:linear-gradient(160deg,#3a1c22,#1b1420);border:2px solid #b8402f;border-radius:16px}
 .raid-pick label{display:inline-block;padding:3px 10px;border-radius:999px;background:linear-gradient(90deg,#8a2a1f,#e0643a);color:#fff}
 /* ===== Investimentos: terminal ===== */
+#vInvest .inv-mk{display:grid;grid-template-columns:34px 1fr auto 86px;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;margin:6px 0;background:var(--card);cursor:pointer}
+#vInvest .inv-mk.sel{outline:2px solid var(--acc);outline-offset:-2px}
+#vInvest .inv-mk .ic{font-size:1.5rem;text-align:center}
+#vInvest .inv-mk .nm small{display:block;opacity:.7;font-size:.7rem}
+#vInvest .inv-mk .pr{text-align:right}#vInvest .inv-mk .pr span{display:block;font-size:.78rem;font-weight:700}
+#vInvest .up{color:#16a34a}#vInvest .down{color:#dc2626}
+#vInvest .inv-spark{width:86px;height:30px}
+#vInvest .inv-pos{padding:10px;border:1px dashed var(--line);border-radius:12px;margin:10px 0}
+#vInvest .inv-news{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:.84rem}
+#vInvest .inv-news small{opacity:.65}
+#vInvest .inv-pct,#vInvest .inv-maxq{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+@media(max-width:520px){#vInvest .inv-mk{grid-template-columns:30px 1fr auto}#vInvest .inv-spark{display:none}}
 #vInvest>.vt{font-size:2rem;background:linear-gradient(90deg,#15803d,#22c55e,#a3e635);-webkit-background-clip:text;background-clip:text;color:transparent}
 .inv-dash{border-radius:20px;padding:16px;margin:10px 0 16px;background:linear-gradient(135deg,#07140d,#0e2a1b 60%,#123824);color:#d9fbe5;border:1px solid #1f6b3e;box-shadow:0 12px 28px #0005,inset 0 0 40px #22c55e14;font-family:ui-monospace,Menlo,Consolas,monospace}
 .inv-dash .ttl{display:flex;justify-content:space-between;font-size:.75rem;letter-spacing:2px;opacity:.7;margin-bottom:10px}
@@ -1543,6 +1555,47 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </style>
 
 
+<style id="cofre-and-players">
+/* Cofre */
+#vCofre .cf-hero{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#1c2a44,#101a2d);color:#f2f6ff;border:1px solid #f5a62355;border-radius:20px;padding:22px;margin:14px 0;box-shadow:var(--sh1)}
+#vCofre .cf-hero small{display:block;letter-spacing:.14em;font-size:.68rem;color:#f5b94d;font-weight:900}
+#vCofre .cf-hero b{display:block;font-size:clamp(2rem,6vw,3rem);margin-top:4px}
+#vCofre .cf-hero .cf-ico{font-size:3.4rem;filter:drop-shadow(0 4px 12px #f5a62377)}
+#vCofre .cf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+#vCofre .cf-stat,#vCofre .cf-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;color:var(--ink)}
+#vCofre .cf-stat small{display:block;opacity:.7;font-size:.72rem}#vCofre .cf-stat b{display:block;font-size:1.15rem;margin-top:4px}
+#vCofre .cf-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:14px}
+#vCofre .cf-box h3{margin:0 0 10px;font-size:1rem}
+#vCofre .cf-bar{margin:8px 0}#vCofre .cf-bar div{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:3px}
+#vCofre .cf-bar i{display:block;height:7px;border-radius:9px;background:linear-gradient(90deg,#f5a623,#e0701a)}
+#vCofre .cf-row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.82rem}
+#vCofre .cf-row:last-child{border:0}#vCofre .cf-row small{display:block;opacity:.65}
+#vCofre .cf-in{color:#2fbf55;font-weight:bold;white-space:nowrap}#vCofre .cf-out{color:#e5483b;font-weight:bold;white-space:nowrap}
+#vCofre .cf-empty{opacity:.7;font-size:.85rem;padding:8px 0}
+#vCofre .cf-admin{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#vCofre .cf-admin input{padding:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:150px}
+#vCofre .cf-admin button{padding:9px 13px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:bold;cursor:pointer}
+/* Gestão de jogadores */
+#vAdmin .pm-stats{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+#vAdmin .pm-chip{font-size:.72rem;color:#c9d6ee;background:#ffffff0b;border:1px solid #ffffff14;border-radius:99px;padding:5px 11px}#vAdmin .pm-chip b{color:#fff}
+#vAdmin .pm-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 4px}
+#vAdmin .pm-toolbar input[type=search]{flex:1 1 200px;min-width:0}
+#vAdmin .pm-toolbar select,#vAdmin .pm-toolbar input{padding:10px;border-radius:10px;border:1px solid #ffffff22;background:#0d1523;color:#fff;font:inherit;font-size:.8rem}
+#vAdmin .pm-toolbar button{padding:10px 13px!important;border-radius:10px!important;border:1px solid #ffffff2e!important;background:#222f45!important;color:#eaf0fb!important;font-size:.78rem!important;font-weight:800!important;cursor:pointer;box-shadow:none!important}
+#vAdmin .pm-toolbar button:hover{background:#2c3d5b!important}
+#vAdmin .pm-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:4px 0 12px}
+#vAdmin .pm-card{background:linear-gradient(145deg,#172337,#101827);border:1px solid #ffffff18;border-radius:15px;padding:14px;color:#dce6f7;min-width:0}
+#vAdmin .pm-card h4{margin:0 0 3px;font-size:.88rem;color:#fff}#vAdmin .pm-card p{margin:0 0 10px;font-size:.7rem;color:#8fa0ba;line-height:1.4}
+#vAdmin .pm-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+#vAdmin .pm-card input,#vAdmin .pm-card textarea{flex:1 1 110px;min-width:0;width:100%;box-sizing:border-box;padding:10px;border-radius:9px;border:1px solid #ffffff22;background:#0d1523;color:#fff;font:inherit;font-size:.82rem}
+#vAdmin .pm-card select{flex:1 1 100%;min-width:0;width:100%;box-sizing:border-box;padding:10px;border-radius:9px;border:1px solid #ffffff22;background:#0d1523;color:#fff;font:inherit;font-size:.82rem}
+#vAdmin .pm-card button{padding:9px 12px!important;border-radius:9px!important;border:1px solid #ffffff30!important;background:#222f45!important;color:#eaf0fb!important;font-size:.76rem!important;font-weight:800!important;cursor:pointer;box-shadow:none!important}
+#vAdmin .pm-card button:hover{background:#2c3d5b!important}
+#vAdmin .pm-card button.pm-primary{background:linear-gradient(135deg,#f9b323,#f08a00)!important;border-color:#ffb52e!important;color:#201707!important}
+#vAdmin .pm-card.pm-danger{border-color:#e5483b55;grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#vAdmin .pm-card.pm-danger button{border-color:#e5483b88!important;background:#3a1a1f!important;color:#ffb3ad!important}
+#vAdmin .pm-card.pm-danger button:hover{background:#e5483b!important;color:#fff!important}
+</style>
 <style id="adm-player-redesign">
 #vAdmin .adm-player-layout{display:grid;grid-template-columns:minmax(230px,.78fr) minmax(0,1.5fr);gap:14px;align-items:start;margin:12px 0}
 #vAdmin .adm-player-directory,#vAdmin .adm-player-profile{min-width:0;border:1px solid #ffffff18;border-radius:15px;background:linear-gradient(145deg,#172337,#101827);padding:13px}
@@ -1634,6 +1687,170 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media(max-width:680px){#admCasino .cc-config-grid{grid-template-columns:1fr}#admCasino .cc-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#admCasino .cc-fields{grid-template-columns:1fr}}
 </style>
 
+<style id="inv-redesign">
+/* ===== Investimentos: novo visual (só afeta #vInvest) ===== */
+#vInvest{--iv-up:#15803d;--iv-down:#c62828;--iv-upbg:rgba(21,128,61,.12);--iv-downbg:rgba(198,40,40,.10);--iv-buy-bg:#15803d;--iv-buy-fg:#fff;--iv-avg:#b45309;--iv-sel:rgba(245,158,11,.10);font-family:var(--font-ui)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #vInvest{--iv-up:#4ade80;--iv-down:#f87171;--iv-upbg:rgba(74,222,128,.14);--iv-downbg:rgba(248,113,113,.14);--iv-buy-bg:#4ade80;--iv-buy-fg:#052e16;--iv-avg:#fbbf24;--iv-sel:rgba(245,158,11,.12)}}
+:root[data-theme="dark"] #vInvest{--iv-up:#4ade80;--iv-down:#f87171;--iv-upbg:rgba(74,222,128,.14);--iv-downbg:rgba(248,113,113,.14);--iv-buy-bg:#4ade80;--iv-buy-fg:#052e16;--iv-avg:#fbbf24;--iv-sel:rgba(245,158,11,.12)}
+#vInvest .up{color:var(--iv-up)}#vInvest .down{color:var(--iv-down)}
+#vInvest button:focus-visible,#vInvest input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#vInvest>.vt{text-align:left;font-size:1.7rem;margin:0 0 12px;background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--ink)}
+#vInvest b,#vInvest input{font-variant-numeric:tabular-nums}
+
+/* Painel: património e repartição */
+#vInvest .inv-hero{margin:0 0 6px;padding:20px 20px 16px;border-radius:22px;background:#10261f;color:#e6f2ea;border:1px solid #ffffff14;box-shadow:var(--sh2)}
+#vInvest .inv-hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+#vInvest .inv-total span{display:block;font-size:.82rem;font-weight:600;color:#a9c4b6}
+#vInvest .inv-total b{display:block;margin-top:2px;font-size:clamp(2rem,7vw,3rem);font-weight:800;line-height:1.1;letter-spacing:-.5px}
+#vInvest .inv-pl{text-align:right}
+#vInvest .inv-pl b{display:block;font-size:1.05rem}
+#vInvest .inv-pl em{font-style:normal;opacity:.85}
+#vInvest .inv-pl span{display:block;margin-top:2px;font-size:.75rem;font-weight:600;color:#a9c4b6}
+#vInvest .inv-hero .up{color:#4ade80}#vInvest .inv-hero .down{color:#fca5a5}
+#vInvest .inv-alloc{display:flex;gap:3px;height:12px;margin:18px 0 14px;border-radius:99px;overflow:hidden;background:#ffffff14}
+#vInvest .inv-alloc i{display:block;min-width:6px;border-radius:99px}
+#vInvest i.a1{background:#f5c451}#vInvest i.a2{background:#5eead4}#vInvest i.a3{background:#86efac}
+#vInvest i.a4{background:transparent;box-shadow:inset 0 0 0 2px #a9c4b6}
+#vInvest .inv-leg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 18px}
+#vInvest .inv-leg li{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;font-size:.82rem;color:#a9c4b6}
+#vInvest .inv-leg li i{width:10px;height:10px;border-radius:50%}
+#vInvest .inv-leg li b{color:#fff;font-weight:700}
+
+/* Secções */
+#vInvest .inv-box{margin:14px 0;padding:18px;border:1px solid var(--line);border-top:1px solid var(--line);border-radius:18px;text-align:left;box-shadow:var(--sh1)}
+#vInvest .inv-box h3{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 6px;text-align:left;font:800 1.02rem var(--font-display);letter-spacing:.3px}
+#vInvest .inv-box h3 small{padding:2px 10px;border-radius:99px;background:var(--slot);color:var(--muted);font:700 .72rem var(--font-ui);letter-spacing:0}
+#vInvest .inv-box h3 .ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--slot);font-size:1.3rem}
+#vInvest .inv-box>.sub{margin:0 0 12px;text-align:left;color:var(--muted);font-size:.85rem}
+#vInvest .inv-box .sub small{font-size:inherit}
+
+/* Lista do mercado e posições */
+#vInvest .inv-mk{grid-template-columns:44px 1fr 88px auto;gap:12px;margin:0;padding:11px 8px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;transition:background .15s}
+#vInvest .inv-mk:last-child{border-bottom:0}
+#vInvest .inv-mk:hover{background:var(--slot)}
+#vInvest .inv-mk.sel{outline:0;background:var(--iv-sel);box-shadow:inset 3px 0 0 var(--acc2)}
+#vInvest .inv-mk .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--slot);font-size:1.3rem}
+#vInvest .inv-mk .nm{width:auto;padding:0;border:0;background:none;text-align:left;font-size:.9rem;font-weight:normal;min-width:0}
+#vInvest .inv-mk .nm b{font-size:.95rem}
+#vInvest .cn{font-style:normal;font-size:.55em;vertical-align:.1em}
+#vInvest .inv-mk .nm small{display:block;margin-top:2px;font-size:.74rem;opacity:1;color:var(--muted)}
+#vInvest .inv-mk .nm b+small:not(:last-child){display:inline-block;margin:0 0 0 6px;font-weight:700;color:var(--iv-up)}
+#vInvest .inv-mk .inv-spark{order:2;width:88px;height:32px}
+#vInvest .inv-mk .pr{order:3;min-width:96px}
+#vInvest .inv-mk .pr b{font-size:.95rem}
+#vInvest .inv-mk .pr span{display:inline-block;margin-top:3px;padding:2px 8px;border-radius:99px;font-size:.74rem;font-weight:700}
+#vInvest .inv-mk .pr span.up{background:var(--iv-upbg)}#vInvest .inv-mk .pr span.down{background:var(--iv-downbg)}
+#vInvest .inv-spark.u polyline{stroke:var(--iv-up)}#vInvest .inv-spark.d polyline{stroke:var(--iv-down)}
+
+/* Ativo selecionado */
+#vInvest .inv-price{justify-content:flex-start;align-items:center;gap:12px;margin-top:6px}
+#vInvest .inv-price b{font:800 2.3rem var(--font-ui);letter-spacing:-.5px}
+#vInvest .inv-price span{padding:3px 11px;border-radius:99px;font-size:.88rem}
+#vInvest .inv-price span.up{background:var(--iv-upbg)}#vInvest .inv-price span.down{background:var(--iv-downbg)}
+#vInvest .inv-ranges{display:inline-flex;gap:2px;margin-top:12px;padding:3px;border-radius:99px;background:var(--slot)}
+#vInvest .inv-range{padding:6px 14px;border:0;border-radius:99px;background:transparent;color:var(--muted);font:600 .78rem var(--font-ui)}
+#vInvest .inv-range.on{background:var(--card);color:var(--ink);font-weight:700;box-shadow:var(--sh1)}
+#vInvest .inv-chartwrap{position:relative;margin-top:10px}
+#vInvest .inv-chart{height:170px;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;color:var(--iv-up)}
+#vInvest .inv-chart.d{color:var(--iv-down)}
+#vInvest .inv-dot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--iv-up);box-shadow:0 0 0 3px var(--card);pointer-events:none}
+#vInvest .inv-chart.d~.inv-dot{background:var(--iv-down)}
+#vInvest .inv-axis{margin-top:5px;font-size:.72rem;opacity:1;color:var(--muted)}
+#vInvest .inv-avgl{color:var(--iv-avg)}
+#vInvest .inv-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+#vInvest .inv-stats span{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:.76rem;color:var(--muted)}
+#vInvest .inv-stats span b{font-size:1rem;color:var(--ink)}
+#vInvest .inv-stats span b.up{color:var(--iv-up)}#vInvest .inv-stats span b.down{color:var(--iv-down)}
+#vInvest .inv-asset>.sub:not(:first-of-type){margin:12px 0 0;line-height:1.5}
+#vInvest .inv-pos{margin:14px 0;padding:12px 14px;border:0;border-left:3px solid var(--acc2);border-radius:12px;background:var(--bg);line-height:1.6}
+
+/* Comprar, vender, depositar */
+#vInvest .inv-box .send-coins-row{justify-content:stretch;flex-wrap:wrap;gap:8px;margin-top:10px}
+#vInvest .inv-box .send-coins-row input{flex:1 1 140px;width:auto;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-align:left;font:700 1rem var(--font-ui)}
+#vInvest .inv-box .send-coins-row button{padding:12px 18px;border:0;border-radius:12px;box-shadow:none;font:700 .92rem var(--font-ui)}
+#vInvest .inv-pct,#vInvest .inv-maxq,#vInvest .inv-box .send-coins-row .inv-pct,#vInvest .inv-box .send-coins-row .inv-maxq{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:700 .85rem var(--font-ui)}
+#vInvest .inv-buy,#vInvest #invDepBtn{background:var(--iv-buy-bg);color:var(--iv-buy-fg)}
+#vInvest .inv-box .send-coins-row .again.inv-sell,#vInvest .again.inv-sell{display:inline-block;margin:0;border:1.5px solid var(--iv-down);background:transparent;color:var(--iv-down)}
+#vInvest .inv-prev{margin-top:6px;text-align:left;font-size:.84rem;color:var(--muted);opacity:1}
+#vInvest .inv-prev+.send-coins-row{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+
+/* Acionistas */
+#vInvest .inv-holders h4{margin:20px 0 6px;font:800 .92rem var(--font-display);letter-spacing:.3px}
+#vInvest .inv-tbl{overflow-x:auto}
+#vInvest .inv-tbl table{width:100%;border-collapse:collapse;text-align:left}
+#vInvest .inv-tbl th{padding:6px 4px;border-bottom:1px solid var(--line);font-size:.74rem;font-weight:600;color:var(--muted)}
+#vInvest .inv-tbl td{padding:9px 4px;border-bottom:1px solid var(--line);font-size:.88rem}
+#vInvest .inv-tbl th:last-child,#vInvest .inv-tbl td:last-child{text-align:right}
+#vInvest .inv-holders .sub{text-align:left;margin:8px 0 0}
+#vInvest .inv-tot{margin:8px 0 0;text-align:left;font-size:.8rem}
+
+/* Notícias */
+#vInvest .inv-news{grid-template-columns:34px 1fr 24px;gap:12px;padding:11px 0;font-size:.88rem}
+#vInvest .inv-news>span:first-child{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--slot)}
+#vInvest .inv-news small{color:var(--muted);opacity:1}
+#vInvest .inv-news:last-child{border-bottom:0}
+
+/* Depósitos */
+#vInvest .inv-terms{gap:8px;margin:12px 0}
+#vInvest .inv-term{padding:12px 6px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);font-family:var(--font-ui)}
+#vInvest .inv-term b{font-size:.92rem}
+#vInvest .inv-term span{font-size:1.25rem;font-weight:800;color:var(--iv-up)}
+#vInvest .inv-term.on{border-color:var(--iv-up);background:var(--iv-upbg);box-shadow:none}
+#vInvest .inv-row{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:none}
+#vInvest .inv-row button.again{display:inline-block;margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--slot);color:var(--ink);font:700 .82rem var(--font-ui);white-space:nowrap}
+#vInvest .inv-row button.again.rdy{border-color:var(--iv-buy-bg);background:var(--iv-buy-bg);color:var(--iv-buy-fg)}
+
+@media(max-width:560px){
+  #vInvest .inv-hero{padding:16px 14px 14px}
+  #vInvest .inv-pl{text-align:left}
+  #vInvest .inv-mk{grid-template-columns:40px 1fr auto;gap:10px}
+  #vInvest .inv-mk .pr{min-width:0}
+  #vInvest .inv-mk .inv-spark,#vInvest .inv-mk>span:empty{display:none}
+  #vInvest .inv-box{padding:14px}
+  #vInvest .inv-price b{font-size:1.9rem}
+  #vInvest .inv-stats{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  #vInvest .inv-stats span{padding:8px 9px}
+}
+</style>
+<style id="mine-redesign">
+/* ===== Caderneta: progresso, pack e filtros (só afeta #vMine) ===== */
+#vMine .bar{height:10px;padding:0;border:0;background:var(--slot);box-shadow:none}
+#vMine .bar i{box-shadow:none}
+#vMine .count{margin:8px 0 16px;text-align:left;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+#vMine .pack-area{display:grid;grid-template-columns:190px 1fr;grid-template-areas:"pk msg" "pk cd" "pk mg";align-content:center;align-items:center;justify-items:start;gap:6px 28px;margin-bottom:18px;padding:22px 26px;border-radius:22px;background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--sh1)}
+#vMine .pack{grid-area:pk;justify-self:center;width:150px;height:200px}
+#vMine .pack:disabled{filter:grayscale(.75) brightness(.9)}
+#vMine .msg{grid-area:msg;min-height:0;text-align:left;font:600 1rem/1.4 var(--font-ui)}
+#vMine .cd{grid-area:cd;min-height:0;text-align:left;font:500 .88rem var(--font-ui);color:var(--muted)}
+#vMine .cd b{margin-top:2px;font-size:2.4rem;letter-spacing:1px;color:var(--acc)}
+#vMine .mg-btn{grid-area:mg;margin-top:8px;padding:11px 16px;border:1px solid var(--line);border-radius:12px;background:var(--slot);box-shadow:none;font:700 .88rem var(--font-ui)}
+#vMine .mg-btn:hover:not(:disabled){transform:none;background:var(--acc2);border-color:var(--acc2);color:#2b2118;box-shadow:none}
+#vMine .mg-btn:disabled{opacity:.65}
+#vMine .alb-bar{gap:10px;margin:6px 0 10px;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+#vMine .alb-bar input,#vMine .alb-bar select{padding:10px 14px;border-radius:12px;background:var(--bg);font:600 .88rem var(--font-ui)}
+#vMine .alb-seg{display:inline-flex;gap:2px;padding:3px;border-radius:99px;background:var(--slot)}
+#vMine .alb-seg .ux-chip{padding:7px 14px;border:0;background:transparent;color:var(--muted);font:700 .82rem var(--font-ui)}
+#vMine .alb-seg .ux-chip.on{background:var(--card);color:var(--ink);box-shadow:var(--sh1)}
+#vMine #albShare{margin-left:auto;border-radius:12px;font:700 .82rem var(--font-ui)}
+#vMine .rar-prog{justify-content:flex-start;margin:0 0 16px}
+#vMine .rp-chip{padding:4px 11px;border-width:1.5px;font:700 .74rem var(--font-ui)}
+#vMine button:focus-visible,#vMine input:focus-visible,#vMine select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(max-width:620px){
+  #vMine .pack-area{grid-template-columns:1fr;grid-template-areas:"pk" "msg" "cd" "mg";justify-items:center;padding:18px 14px}
+  #vMine .msg,#vMine .cd{text-align:center}
+  #vMine #albShare{margin-left:0}
+}
+</style>
+<style id="db-warn">
+.dbwarn{display:flex;align-items:center;gap:14px;margin:0 auto 16px;max-width:760px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid #f59e0b;border-radius:14px;background:var(--card);color:var(--ink);font:500 .88rem/1.45 var(--font-ui);box-shadow:var(--sh1)}
+.dbwarn-t{flex:1;min-width:0}
+.dbwarn-a{display:flex;gap:6px;flex-shrink:0}
+.dbwarn button{padding:8px 14px;border:0;border-radius:10px;font:700 .82rem var(--font-ui);cursor:pointer}
+#dbWarnGo{background:#f59e0b;color:#2b2118}
+#dbWarnX{background:var(--slot);color:var(--muted);padding:8px 11px}
+.dbwarn button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(max-width:620px){.dbwarn{flex-direction:column;align-items:stretch}.dbwarn-a{justify-content:flex-end}}
+</style>
 </head>
 <body>
 <div class="wrap" role="main" id="main">
@@ -1642,6 +1859,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <p class="sub">Um pack novo a cada hora certa (hora de Lisboa)</p>
   <p class="sub" id="srvClock" style="font-size:.8rem;margin-top:-10px"></p>
   <div class="aviso" id="avisoSite"><b>⚠️ Aviso:</b> este site é meramente para brincadeira. Todas as fotos foram retiradas da internet, onde estão expostas para toda a gente ver, e não foi invadida a privacidade de ninguém.</div>
+  <div class="dbwarn" id="dbWarn" role="alert"><div class="dbwarn-t"><b>⚠️ Ficámos sem espaço na base de dados.</b> Quem puder contribuir, pode fazê-lo na aba <b>Loja</b>, em <b>Comprar moedas</b>, para que o site possa continuar em funcionamento. Obrigado a todos!</div><div class="dbwarn-a"><button type="button" id="dbWarnGo">Ir para a Loja</button><button type="button" id="dbWarnX" aria-label="Fechar aviso">✕</button></div></div>
   <div class="who" id="who"></div>
   <div class="online-bar" id="onlineList"></div>
   <div class="rare-feed" id="rareFeed">
@@ -1661,6 +1879,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <button data-v="Battle">⚔️ Batalha</button>
     <button data-v="Shop">🛒 Loja</button>
     <button data-v="Casino">🎰 Casino</button>
+    <button data-v="Cofre">🏦 Cofre</button>
     <button data-v="Fusion">🔮 Fusão</button>
     <button data-v="Evolve">⬆️ Evoluir</button>
     <button data-v="Market">🕵️ Black Market</button>
@@ -1688,9 +1907,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </div>
   <div class="alb-bar" id="albBar">
     <input id="albQ" type="search" placeholder="🔍 Pesquisar nome ou nº..." aria-label="Pesquisar cromos" autocomplete="off">
-    <button type="button" class="ux-chip on" data-albf="all">Todos</button>
-    <button type="button" class="ux-chip" data-albf="have">Tenho</button>
-    <button type="button" class="ux-chip" data-albf="miss">Faltam</button>
+    <div class="alb-seg" role="group" aria-label="Mostrar cromos">
+      <button type="button" class="ux-chip on" data-albf="all">Todos</button>
+      <button type="button" class="ux-chip" data-albf="have">Tenho</button>
+      <button type="button" class="ux-chip" data-albf="miss">Faltam</button>
+    </div>
     <select id="albR" aria-label="Filtrar por raridade"><option value="">Todas as raridades</option><option value="comum">Comum</option><option value="raro">Raro</option><option value="epico">Épico</option><option value="lendario">Lendário</option><option value="mitico">Mítico</option><option value="foil">Foil</option><option value="secreto">Secreto</option></select>
     <select id="albS" aria-label="Ordenar cromos"><option value="rar">Ordenar: por raridade</option><option value="num">Ordenar: por número</option></select>
     <button type="button" class="ux-chip" id="albShare">📤 Partilhar</button>
@@ -1709,6 +1930,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <div id="vBattle" hidden></div>
   <div id="vBattlefield" hidden></div>
   <div id="vShop" hidden></div>
+  <div id="vCofre" hidden></div>
   <div id="vCasino" hidden>
     <div class="casino-head">
       <h2 class="vt">🎰 Casino</h2>
@@ -1799,9 +2021,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       </div>
       <div class="send-coins-box">
         <div class="adm-section-title"><div><span class="adm-section-icon">👥</span><div><h3>Gestão de jogadores</h3><p>Pesquisa uma conta para consultar e gerir os seus dados.</p></div></div></div>
-        <div class="send-coins-row">
+        <div class="pm-stats" id="pmStats"></div>
+        <div class="pm-toolbar">
           <input id="admPlayerSearch" type="search" placeholder="Pesquisar por nome ou conta..." autocomplete="off">
-          <button type="button" id="admPlayersRefresh">↻ Atualizar jogadores</button>
+          <select id="pmFilter" aria-label="Filtrar por estado"><option value="all">Todos os estados</option><option value="active">Só ativos</option><option value="suspended">Só suspensos</option></select>
+          <select id="pmSort" aria-label="Ordenar"><option value="name">Nome A–Z</option><option value="coins">Mais moedas</option><option value="cards">Mais cartas</option><option value="lost">Mais perdas no casino</option></select>
+          <button type="button" id="admPlayersRefresh">↻ Atualizar</button>
+          <button type="button" id="pmExport">⬇️ Exportar CSV</button>
         </div>
         <div class="adm-player-layout">
           <div class="adm-player-directory">
@@ -1813,17 +2039,25 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
             <div id="admPlayerDetails" class="adm-footnote">Seleciona um jogador para ver os detalhes.</div>
           </div>
         </div>
-        <div class="send-coins-row">
-          <input id="admEditCoins" type="number" min="0" max="1000000000" placeholder="Novo saldo de moedas">
-          <button type="button" id="admSaveCoins">💰 Definir saldo</button>
-        </div>
-        <div class="send-coins-row">
-          <input id="admRenamePlayer" maxlength="24" placeholder="Novo nome do jogador">
-          <button type="button" id="admRenameBtn">✏️ Alterar nome</button>
-        </div>
-        <div class="send-coins-row">
-          <button type="button" id="admBanToggle">⛔ Suspender / reativar conta</button>
-          <button type="button" id="admDeletePlayer" class="adm-storm-btn">🗑️ Apagar conta</button>
+        <div class="pm-actions">
+          <div class="pm-card"><h4>💰 Saldo</h4><p>Define um valor exato ou ajusta o saldo atual.</p>
+            <div class="pm-row"><input id="admEditCoins" type="number" min="0" max="1000000000" placeholder="Novo saldo"><button type="button" id="admSaveCoins" class="pm-primary">Definir saldo</button></div>
+            <div class="pm-row"><input id="pmDelta" type="number" min="1" placeholder="Valor a ajustar"><button type="button" id="pmAdd">＋ Adicionar</button><button type="button" id="pmSub">－ Retirar</button></div></div>
+          <div class="pm-card"><h4>🏦 Pagar do cofre</h4><p id="pmVaultInfo">O valor sai do cofre e entra no saldo do jogador.</p>
+            <div class="pm-row"><input id="admVaultAmt" type="number" min="1" placeholder="Valor"><button type="button" id="admVaultPay" class="pm-primary">Pagar</button></div></div>
+          <div class="pm-card"><h4>✏️ Identidade</h4><p>Altera o nome apresentado ou copia o identificador da conta.</p>
+            <div class="pm-row"><input id="admRenamePlayer" maxlength="24" placeholder="Novo nome do jogador"><button type="button" id="admRenameBtn">Alterar nome</button></div>
+            <div class="pm-row"><button type="button" id="pmCopy">📋 Copiar @conta</button></div></div>
+          <div class="pm-card"><h4>📝 Nota interna</h4><p>Visível apenas para a administração.</p>
+            <textarea id="pmNote" maxlength="1000" rows="2" placeholder="Ex.: avisado por abuso de bug…"></textarea>
+            <div class="pm-row"><button type="button" id="pmNoteSave">Guardar nota</button></div></div>
+          <div class="pm-card"><h4>🔒 Estado da conta</h4><p>Suspender impede o uso normal da conta até ser reativada.</p>
+            <div class="pm-row"><button type="button" id="admBanToggle">⛔ Suspender conta</button></div></div>
+          <div class="pm-card"><h4>🎴 Cartas do jogador</h4><p>Atribui ou retira cromos da coleção do jogador selecionado.</p>
+            <div class="pm-row"><select id="admCardSelect"><option value="">Escolhe uma carta…</option></select></div>
+            <div class="pm-row"><button type="button" id="admGiveCard" class="pm-primary">＋ Dar carta</button><button type="button" id="admTakeCard">－ Retirar carta</button></div>
+            <p id="admCardStatus" style="margin:8px 0 0">Seleciona primeiro um jogador.</p></div>
+          <div class="pm-card pm-danger"><div><h4>⚠️ Zona de perigo</h4><p style="margin:0">Apagar a conta remove os dados do jogador e não pode ser desfeito.</p></div><button type="button" id="admDeletePlayer">🗑️ Apagar conta</button></div>
         </div>
         <p class="adm-footnote" id="admPlayerStatus">As alterações ficam registadas na auditoria administrativa.</p>
       </div>
@@ -1912,16 +2146,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
         <div class="send-coins-row"><button type="button" id="admSupportRefresh">🔄 Atualizar</button></div>
         <div id="admSupportList" class="adm-footnote">A carregar…</div>
       </div>
-      <div class="send-coins-box" style="margin-top:14px">
-        <div class="adm-section-title"><div><span class="adm-section-icon">🎴</span><div><h3>Gestão de cartas individuais</h3><p>Atribui ou retira cromos diretamente da coleção selecionada.</p></div></div></div>
-        <div class="send-coins-row">
-          <select id="admCardSelect"><option value="">Escolhe uma carta…</option></select>
-          <button type="button" id="admGiveCard">＋ Dar carta</button>
-          <button type="button" id="admTakeCard">－ Retirar carta</button>
-        </div>
-        <p class="adm-footnote" id="admCardStatus">Seleciona primeiro um jogador.</p>
-      </div>
-      <div class="send-coins-box" style="margin-top:14px">
+            <div class="send-coins-box" style="margin-top:14px">
         <div class="adm-section-title"><div><span class="adm-section-icon">🚩</span><div><h3>Denúncias <span id="admRepCount" class="coin-pill" style="display:none"></span></h3><p>Jogadores denunciados no bate-papo. Resolve ou suspende a conta.</p></div></div></div>
         <div class="send-coins-row"><button type="button" id="admRepRefresh">🔄 Atualizar</button></div>
         <div id="admRepList" class="adm-footnote">A carregar…</div>
@@ -2017,16 +2242,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       </details>
     </section>
 
-    <section class="adm-section">
-      <div class="adm-section-title">
-        <div><span class="adm-section-icon">🪙</span><div><h3>Adicionar moedas a um jogador</h3><p>Escolhe uma conta e credita moedas manualmente após confirmares o pagamento.</p></div></div>
-        <span class="adm-section-tag">ADMIN</span>
-      </div>
-      <div class="send-coins-box">
-        <div class="send-coins-row"><select id="admCoinTarget"><option value="">A carregar jogadores…</option></select><input id="admCoinAmount" type="number" min="1" max="1000000" step="1" placeholder="Moedas"><button id="admCoinGrant" type="button">＋ Adicionar moedas</button></div>
-        <p class="adm-footnote" id="admCoinStatus">Apenas para creditar compras já confirmadas.</p>
-      </div>
-    </section>
+    
 
     <section class="adm-section">
       <div class="adm-section-title">
@@ -2252,7 +2468,7 @@ var isFull=false;
 /* Fotografia do inventário confirmado no servidor. Permite guardar apenas diferenças,
    em vez de substituir got/cnt com uma cópia possivelmente desatualizada. */
 var inventoryBase=null;
-var VALID_VIEWS=["Mine","Friends","Chat","Trades","Base","Raid","Battle","Battlefield","Shop","Casino","Fusion","Market","Invest","Codes","Missions","Ranking","Tournaments","Clans","Evolve","Achv","Progress","Suggest","Staff","Advent","Admin"];
+var VALID_VIEWS=["Mine","Friends","Chat","Trades","Base","Raid","Battle","Battlefield","Shop","Casino","Cofre","Fusion","Market","Invest","Codes","Missions","Ranking","Tournaments","Clans","Evolve","Achv","Progress","Suggest","Staff","Advent","Admin"];
 function readSavedView(){
   try{
     var h=location.hash?location.hash.replace(/^#/,""):"";
@@ -2274,16 +2490,33 @@ function playerLabel(slug,name){
   var nm=esc(name||p.name||slug||"?");if(sx.color)nm='<span style="color:'+esc(sx.color)+';font-weight:bold">'+nm+'</span>';
   return (tag?'<span class="player-clan-tag">[ '+esc(tag)+' ]</span> ':'')+nm+(sx.title?' <small style="opacity:.8">«'+esc(sx.title)+'»</small>':'');
 }
-function refreshClanBadgeCache(){
-  if(!ME)return;
-  Promise.all([api("GET","/clans"),api("GET","/players")]).then(function(r){
-    clanCache=safeObj(r[0]);playersCache=safeObj(r[1]);
-    var _mn=playersCache[ME.slug]&&playersCache[ME.slug].name;
-    if(_mn&&_mn!==ME.name){ME.name=_mn;try{var _u=JSON.parse(localStorage.getItem("caderneta-user")||"null");if(_u&&typeof _u==="object"){_u.name=_mn;localStorage.setItem("caderneta-user",JSON.stringify(_u));}}catch(x){}try{if(typeof render==="function")render();}catch(x){}}
+var playersCacheLastLoaded=0,playersCacheLoading=null;
+/* Otimização: /players contém os inventários de TODOS os jogadores.
+   Não descarregar esse ramo em segundo plano a cada 2 minutos.
+   Só o carregar quando a aba Batalha precisa dos adversários; Amigos já o
+   carrega explicitamente ao abrir. Os dados ficam em cache durante 5 minutos. */
+function refreshClanBadgeCache(forcePlayers){
+  if(!ME)return Promise.resolve();
+  var needPlayers=!!forcePlayers || (curV==="Battle" && Date.now()-playersCacheLastLoaded>300000);
+  var jobs=[api("GET","/clans")];
+  if(needPlayers){
+    if(playersCacheLoading)return playersCacheLoading;
+    jobs.push(api("GET","/players"));
+  }
+  var task=Promise.all(jobs).then(function(r){
+    clanCache=safeObj(r[0]);
+    if(needPlayers&&r.length>1){
+      playersCache=safeObj(r[1]);
+      playersCacheLastLoaded=Date.now();
+      var _mn=playersCache[ME.slug]&&playersCache[ME.slug].name;
+      if(_mn&&_mn!==ME.name){ME.name=_mn;try{var _u=JSON.parse(localStorage.getItem("caderneta-user")||"null");if(_u&&typeof _u==="object"){_u.name=_mn;localStorage.setItem("caderneta-user",JSON.stringify(_u));}}catch(x){}try{if(typeof render==="function")render();}catch(x){}}
+    }
     renderOnlineBar();
     if(curV==="Friends")renderFriendsOnlineSection();
     if(curV==="Battle")renderBattleOnlineSection();
-  }).catch(function(){});
+  }).catch(function(){}).finally(function(){if(needPlayers)playersCacheLoading=null;});
+  if(needPlayers)playersCacheLoading=task;
+  return task;
 }
 var CLIENT_ONLINE_SINCE=0,globalPackPending=null,globalPackShowing=false;
 var REPETIDOS=true;
@@ -2368,7 +2601,7 @@ function fmtDuration(ms){
 
 /* ===== Presença online em tempo real (/presence/<slug>) ===== */
 var presenceCache={},presenceTimer=null,PRESENCE_TTL_MS=150000;
-var VIEW_ACT={Mine:"📒 Caderneta",Achv:"🏅 Conquistas",Advent:"🎄 Advento",Base:"🏰 Base",Battle:"⚔️ Batalha",Casino:"🎰 Casino",Chat:"💬 Chat",Clans:"🛡️ Clãs",Codes:"🔑 Códigos",Evolve:"🧬 Evolução",Friends:"👥 Amigos",Fusion:"⚗️ Fusão",Invest:"📈 Investir",Market:"🕶️ Mercado",Missions:"🎯 Missões",Progress:"📊 Progresso",Raid:"🗡️ Raid",Ranking:"🏆 Ranking",Shop:"🛒 Loja",Suggest:"🗳️ Sugestões",Tournaments:"🏟️ Torneios",Trades:"🔁 Trocas"};
+var VIEW_ACT={Mine:"📒 Caderneta",Achv:"🏅 Conquistas",Advent:"🎄 Advento",Base:"🏰 Base",Battle:"⚔️ Batalha",Casino:"🎰 Casino",Cofre:"🏦 Cofre",Chat:"💬 Chat",Clans:"🛡️ Clãs",Codes:"🔑 Códigos",Evolve:"🧬 Evolução",Friends:"👥 Amigos",Fusion:"⚗️ Fusão",Invest:"📈 Investir",Market:"🕶️ Mercado",Missions:"🎯 Missões",Progress:"📊 Progresso",Raid:"🗡️ Raid",Ranking:"🏆 Ranking",Shop:"🛒 Loja",Suggest:"🗳️ Sugestões",Tournaments:"🏟️ Torneios",Trades:"🔁 Trocas"};
 function viewAct(v){return VIEW_ACT[v]||"";}
 function isSlugOnline(sl){
   if(!sl)return false;
@@ -3354,6 +3587,100 @@ function renderAdminFusionLogs(){
   if(logs.length>500)box.innerHTML+='<p class="adm-footnote">A mostrar os 500 registos mais recentes. Usa a pesquisa para filtrar.</p>';
 }
 
+/* ===== COFRE: tudo o que se perde no casino fica guardado aqui ===== */
+var admVaultPlayers={},admVaultTotal=0;
+function vaultKey(s){return String(s||"Outro").replace(/[.$#\[\]\/]/g,"-").slice(0,40);}
+function vaultDeposit(game,loss){
+  loss=Math.floor(Number(loss)||0);if(!ME||loss<=0)return;
+  var inc=function(n){return {".sv":{"increment":n}};},u={total:inc(loss),lifetimeIn:inc(loss),lossCount:inc(1)};
+  u["byGame/"+vaultKey(game)]=inc(loss);u["byPlayer/"+ME.slug+"/amt"]=inc(loss);u["byPlayer/"+ME.slug+"/name"]=ME.name||ME.slug;
+  api("PATCH","/vault",u).catch(function(){});
+  api("POST","/vaultLog",{type:"in",game:String(game||"Casino"),amount:loss,slug:ME.slug,name:ME.name||ME.slug,t:nowMs()}).catch(function(){});
+}
+async function renderCofre(){
+  var box=$("vCofre");if(!box)return;
+  if(!box.innerHTML)box.innerHTML='<h2 class="vt">🏦 Cofre</h2><p class="sub">A carregar…</p>';
+  var v={},log={};
+  try{v=safeObj(await api("GET","/vault"));}catch(e){}
+  try{var r=await fetch(DB+'/vaultLog.json?orderBy=%22$key%22&limitToLast=25');log=r.ok?safeObj(await r.json()):{};}catch(e){}
+  var fmt=function(n){return (Number(n)||0).toLocaleString("pt-PT");},tot=Number(v.total)||0,inn=Number(v.lifetimeIn)||0,out=Number(v.lifetimeOut)||0,cnt=Number(v.lossCount)||0;
+  var games=Object.keys(safeObj(v.byGame)).map(function(g){return[g,Number(v.byGame[g])||0];}).sort(function(a,b){return b[1]-a[1];});
+  var top=Object.keys(safeObj(v.byPlayer)).map(function(k){var p=v.byPlayer[k]||{};return[p.name||k,Number(p.amt)||0];}).sort(function(a,b){return b[1]-a[1];}).slice(0,5);
+  var rows=Object.keys(log).sort().reverse().map(function(k){return log[k];}).filter(function(x){return x&&x.amount;});
+  var h='<h2 class="vt">🏦 Cofre</h2><p class="sub">Todas as moedas perdidas no casino ficam guardadas aqui.</p>'+
+   '<div class="cf-hero"><div><small>SALDO DO COFRE</small><b>🪙 '+fmt(tot)+'</b></div><span class="cf-ico">🏦</span></div>'+
+   '<div class="cf-grid"><div class="cf-stat"><small>Total recebido</small><b>'+fmt(inn)+' 🪙</b></div><div class="cf-stat"><small>Total pago</small><b>'+fmt(out)+' 🪙</b></div><div class="cf-stat"><small>Derrotas registadas</small><b>'+fmt(cnt)+'</b></div><div class="cf-stat"><small>Média por derrota</small><b>'+fmt(cnt?Math.round(inn/cnt):0)+' 🪙</b></div></div>'+
+   '<div class="cf-cols"><div class="cf-box"><h3>🎰 Por jogo</h3>'+(games.length?games.map(function(g){return '<div class="cf-bar"><div><span>'+esc(g[0])+'</span><b>'+fmt(g[1])+'</b></div><i style="width:'+Math.max(4,Math.round(g[1]*100/games[0][1]))+'%"></i></div>';}).join(""):'<div class="cf-empty">Ainda sem perdas registadas.</div>')+'</div>'+
+   '<div class="cf-box"><h3>💸 Maiores contribuidores</h3>'+(top.length?top.map(function(t,i){return '<div class="cf-row"><span>'+(i+1)+'. '+esc(t[0])+'</span><span class="cf-in">'+fmt(t[1])+' 🪙</span></div>';}).join(""):'<div class="cf-empty">Ainda ninguém.</div>')+'</div></div>'+
+   '<div class="cf-box"><h3>📜 Movimentos recentes</h3>'+(rows.length?rows.map(function(x){var o=x.type==="out";return '<div class="cf-row"><span>'+esc(x.name||"?")+'<small>'+esc(x.game||"")+' · '+fmtDateTime(x.t)+'</small></span><span class="'+(o?'cf-out':'cf-in')+'">'+(o?'−':'+')+fmt(x.amount)+' 🪙</span></div>';}).join(""):'<div class="cf-empty">Sem movimentos.</div>')+'</div>';
+  if(isAdminAccount())h+='<div class="cf-box" style="margin-top:14px"><h3>🛡️ Administração do cofre</h3><div class="cf-admin"><input id="cfSet" type="number" min="0" placeholder="Novo saldo"><button type="button" id="cfSetBtn">Ajustar saldo</button><button type="button" id="cfResetBtn">Repor cofre</button></div></div>';
+  box.innerHTML=h;
+  if($("cfSetBtn"))$("cfSetBtn").onclick=async function(){try{var n=Math.floor(Number($("cfSet").value));if(!(n>=0))throw new Error("Valor inválido.");if(!confirm("Definir o saldo do cofre para "+n+" 🪙?"))return;await api("PATCH","/vault",{total:n});await adminAudit("Ajustou o cofre","cofre","Novo saldo: "+n);toast("Cofre atualizado.");renderCofre();}catch(e){toast(e.message||"Falha.");}};
+  if($("cfResetBtn"))$("cfResetBtn").onclick=async function(){try{if(!confirm("Repor o cofre? Apaga saldo, estatísticas e movimentos."))return;await api("DELETE","/vault");await api("DELETE","/vaultLog");await adminAudit("Repôs o cofre","cofre","");toast("Cofre reposto.");renderCofre();}catch(e){toast(e.message||"Falha.");}};
+}
+async function adminVaultPay(){
+  try{
+    adminSafe();var slug=adminSelectedSlug(),amt=Math.floor(Number($("admVaultAmt").value));
+    if(!slug)throw new Error("Seleciona um jogador.");adminPreventSelfReward(slug,"moedas do cofre");
+    if(!(amt>0)||amt>1000000000)throw new Error("Indica um valor válido.");
+    var v=safeObj(await api("GET","/vault")),tot=Number(v.total)||0;
+    if(amt>tot)throw new Error("O cofre só tem "+tot.toLocaleString("pt-PT")+" 🪙.");
+    var nm=(admPlayersData[slug]||{}).name||slug;
+    if(!confirm("Pagar "+amt.toLocaleString("pt-PT")+" 🪙 do cofre a "+nm+"?"))return;
+    await api("PATCH","/vault",{total:{".sv":{"increment":-amt}},lifetimeOut:{".sv":{"increment":amt}}});
+    await api("PATCH","/players/"+slug,{coins:{".sv":{"increment":amt}}});
+    api("POST","/vaultLog",{type:"out",game:"Pagamento da administração",amount:amt,slug:slug,name:nm,t:nowMs()}).catch(function(){});
+    await adminAudit("Pagou do cofre",slug,"Valor: "+amt);notify(slug,"🏦","Recebeste "+amt+" 🪙 do cofre do casino.");
+    $("admVaultAmt").value="";toast("Pagamento efetuado.");await loadAdminPlayers();
+  }catch(e){toast(e.message||"Não foi possível pagar do cofre.");}
+}
+/* ===== Gestão de jogadores: filtros, estatísticas e opções extra ===== */
+function pmCards(p){var g=safeObj(p.got);return Object.keys(g).filter(function(i){return g[i];}).length;}
+function pmFilterSort(slugs,search){
+  var f=($("pmFilter")||{}).value||"all",s=($("pmSort")||{}).value||"name",P=function(k){return admPlayersData[k]||{};};
+  var out=slugs.filter(function(k){var p=P(k);if(f==="active"&&p.adminSuspended)return false;if(f==="suspended"&&!p.adminSuspended)return false;
+    return String(p.name||"").toLocaleLowerCase("pt").includes(search)||k.toLocaleLowerCase("pt").includes(search);});
+  var num={coins:function(k){return Number(P(k).coins)||0;},cards:function(k){return pmCards(P(k));},lost:function(k){return Number((admVaultPlayers[k]||{}).amt)||0;}};
+  out.sort(function(a,b){return s==="name"?String(P(a).name||a).localeCompare(String(P(b).name||b),"pt"):num[s](b)-num[s](a);});
+  return out;
+}
+function pmRenderStats(slugs){
+  var el=$("pmStats"),sus=slugs.filter(function(k){return (admPlayersData[k]||{}).adminSuspended;}).length,f=function(n){return n.toLocaleString("pt-PT");};
+  if(el)el.innerHTML='<span class="pm-chip">Ativas <b>'+f(slugs.length-sus)+'</b></span><span class="pm-chip">Suspensas <b>'+f(sus)+'</b></span><span class="pm-chip">🏦 Cofre <b>'+f(admVaultTotal)+' 🪙</b></span>';
+  var vi=$("pmVaultInfo");if(vi)vi.textContent="Saldo do cofre: "+f(admVaultTotal)+" 🪙. O valor sai do cofre e entra no saldo do jogador.";
+}
+function pmExtra(slug,p){
+  var cards=pmCards(p),rank=Object.keys(admPlayersData).filter(function(k){return (Number(admPlayersData[k].coins)||0)>(Number(p.coins)||0);}).length+1,m=function(l,v){return '<div class="adm-player-metric"><small>'+l+'</small><b>'+v+'</b></div>';};
+  return '<div class="adm-player-metrics">'+m("Perdido no casino","🏦 "+(Number((admVaultPlayers[slug]||{}).amt)||0).toLocaleString("pt-PT"))+m("Coleção completa",(CHARACTERS.length?Math.round(cards*100/CHARACTERS.length):0)+"%")+m("Posição por saldo","#"+rank)+m("Total de cartas","🎴 "+Object.keys(safeObj(p.cnt)).reduce(function(n,k){return n+(safeObj(p.got)[k]?(Number(p.cnt[k])||1):0);},0))+'</div>';
+}
+async function pmAdjust(sign){
+  try{
+    adminSafe();var slug=adminSelectedSlug();if(!slug)throw new Error("Seleciona um jogador.");adminPreventSelfReward(slug,"moedas");
+    var n=Math.floor(Number($("pmDelta").value));if(!(n>0)||n>1000000000)throw new Error("Indica um valor positivo.");
+    var next=Math.max(0,(Number((admPlayersData[slug]||{}).coins)||0)+sign*n);
+    await adminSavePlayerPatch({coins:next},sign>0?"Adicionou moedas":"Retirou moedas",(sign>0?"+":"-")+n+" (novo saldo: "+next+")");
+    $("pmDelta").value="";toast("Saldo atualizado.");
+  }catch(e){toast(e.message||"Falha ao ajustar o saldo.");}
+}
+async function pmLoadNote(slug){
+  var t=$("pmNote");if(!t)return;t.value="";
+  try{var n=await api("GET","/adminNotes/"+slug);if(adminSelectedSlug()===slug)t.value=typeof n==="string"?n:"";}catch(e){}
+}
+async function pmSaveNote(){
+  try{adminSafe();var slug=adminSelectedSlug();if(!slug)throw new Error("Seleciona um jogador.");
+    await api("PUT","/adminNotes/"+slug,String($("pmNote").value||"").slice(0,1000));await adminAudit("Guardou nota interna",slug,"");toast("Nota guardada.");
+  }catch(e){toast(e.message||"Falha ao guardar a nota.");}
+}
+function pmCopy(){var s=adminSelectedSlug();if(!s){toast("Seleciona um jogador.");return;}try{navigator.clipboard.writeText("@"+s);toast("Copiado: @"+s);}catch(e){toast("Não foi possível copiar.");}}
+function pmExportCsv(){
+  try{adminSafe();var ks=Object.keys(admPlayersData);if(!ks.length)throw new Error("Carrega os jogadores primeiro.");
+    var q=function(x){return '"'+String(x==null?"":x).replace(/"/g,'""')+'"';};
+    var rows=[["conta","nome","estado","moedas","cartas_unicas","perdido_casino"]].concat(ks.map(function(k){var p=admPlayersData[k]||{};return [k,p.name||k,p.adminSuspended?"suspenso":"ativo",Number(p.coins)||0,pmCards(p),Number((admVaultPlayers[k]||{}).amt)||0];}));
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(function(r){return r.map(q).join(";");}).join("\n")],{type:"text/csv;charset=utf-8"}));a.download="jogadores.csv";document.body.appendChild(a);a.click();a.remove();
+    adminAudit("Exportou jogadores","todos",ks.length+" contas");
+  }catch(e){toast(e.message||"Falha ao exportar.");}
+}
+
 /* ===== Centro de controlo avançado do administrador ===== */
 var admPlayersData={};
 var admAuditCache=[];
@@ -3393,19 +3720,23 @@ function adminRenderPlayerDetails(){
   var battles=Array.isArray(p.btHistory)?p.btHistory.length:0;
   var inventory=owned.map(function(id){var c=CHARACTERS.find(function(x){return String(x.id)===String(id);});return{name:c?c.n:"Carta #"+id,id:id,qty:Number(cnt[id])||1,rarity:c?RAR[rk(c)].l:"—"};}).sort(function(a,b){return a.name.localeCompare(b.name,"pt");});
   box.innerHTML='<div class="adm-player-profile-head"><div class="adm-player-profile-avatar">👤</div><div><h4>'+esc(p.name||slug)+'</h4><small>@'+esc(slug)+'</small><div style="margin-top:4px">'+(p.adminSuspended?'<span style="color:#ff9292;font-size:.72rem">⛔ Conta suspensa</span>':'<span style="color:#83d6a5;font-size:.72rem">● Conta ativa</span>')+'</div></div></div>'+
-    '<div class="adm-player-metrics"><div class="adm-player-metric"><small>Saldo</small><b>🪙 '+(Number(p.coins)||0).toLocaleString("pt-PT")+'</b></div><div class="adm-player-metric"><small>Cartas únicas</small><b>🎴 '+owned.length+'</b></div><div class="adm-player-metric"><small>Repetidas</small><b>♻️ '+duplicates+'</b></div><div class="adm-player-metric"><small>Batalhas</small><b>⚔️ '+battles+'</b></div></div>'+
+    '<div class="adm-player-metrics"><div class="adm-player-metric"><small>Saldo</small><b>🪙 '+(Number(p.coins)||0).toLocaleString("pt-PT")+'</b></div><div class="adm-player-metric"><small>Cartas únicas</small><b>🎴 '+owned.length+'</b></div><div class="adm-player-metric"><small>Repetidas</small><b>♻️ '+duplicates+'</b></div><div class="adm-player-metric"><small>Batalhas</small><b>⚔️ '+battles+'</b></div></div>'+pmExtra(slug,p)+
     '<div class="adm-player-actions-title">🎴 Coleção do jogador</div><div class="adm-player-inventory">'+(inventory.length?inventory.map(function(x){return '<div class="adm-player-inventory-row"><span>#'+esc(x.id)+' · '+esc(x.name)+' <small style="color:#8796ad">('+esc(x.rarity)+')</small></span><span>×'+x.qty+'</span></div>';}).join(""):'<div class="adm-player-empty">Este jogador ainda não tem cromos.</div>')+'</div>'+
     '<div class="adm-player-actions-title">⚙️ Gestão da conta selecionada</div>';
   $("admEditCoins").value=String(Math.max(0,Number(p.coins)||0));
   $("admRenamePlayer").value=p.name||"";
   $("admBanToggle").textContent=p.adminSuspended?"✅ Reativar conta":"⛔ Suspender conta";
+  pmLoadNote(slug);
 }
 
 async function loadAdminPlayers(){
   try{
     adminSafe();
-    var all=await api("GET","/players");
-    admPlayersData=all&&typeof all==="object"?all:{};
+    if(!(arguments[0]===true&&Object.keys(admPlayersData).length)){
+      var all=await api("GET","/players");
+      admPlayersData=all&&typeof all==="object"?all:{};
+      try{var vv=safeObj(await api("GET","/vault"));admVaultPlayers=safeObj(vv.byPlayer);admVaultTotal=Number(vv.total)||0;}catch(_e){admVaultPlayers={};admVaultTotal=0;}
+    }
     var slugs=Object.keys(admPlayersData);
     var totalCards=0,totalCoins=0,totalBattles=0;
     slugs.forEach(function(k){
@@ -3420,14 +3751,14 @@ async function loadAdminPlayers(){
     $("admStatBattles").textContent=totalBattles.toLocaleString("pt-PT");
     var search=String($("admPlayerSearch").value||"").toLocaleLowerCase("pt");
     var sel=$("admPlayerSelect"),current=sel.value;
-    var filtered=slugs.filter(function(k){return String((admPlayersData[k]||{}).name||"").toLocaleLowerCase("pt").includes(search)||k.toLocaleLowerCase("pt").includes(search);});
-    filtered.sort(function(a,b){return String((admPlayersData[a]||{}).name||a).localeCompare(String((admPlayersData[b]||{}).name||b),"pt");});
+    var filtered=pmFilterSort(slugs,search);
+    pmRenderStats(slugs);
     sel.innerHTML='<option value="">Escolhe um jogador…</option>';
     filtered.forEach(function(k){var p=admPlayersData[k]||{},o=document.createElement("option");o.value=k;o.textContent=(p.name||k)+(p.adminSuspended?" · SUSPENSO":"");sel.appendChild(o);});
     if(filtered.indexOf(current)>=0)sel.value=current;
     var dir=$("admPlayerDirectory");if(dir){
       $("admPlayerCount").textContent=filtered.length+" / "+slugs.length+" contas";
-      dir.innerHTML=filtered.length?filtered.map(function(k){var p=admPlayersData[k]||{},active=k===sel.value;return '<button type="button" class="adm-player-row'+(active?' active':'')+'" data-player="'+esc(k)+'"><span class="adm-player-avatar">'+esc(String(p.name||k).trim().charAt(0).toUpperCase()||"?")+'</span><span class="adm-player-row-main"><b>'+esc(p.name||k)+'</b><small>@'+esc(k)+'</small></span><span class="adm-player-row-state'+(p.adminSuspended?' suspended':'')+'">'+(p.adminSuspended?'Suspenso':'Ativo')+'</span></button>';}).join(""):'<div class="adm-player-empty">Não foram encontrados jogadores.</div>';
+      dir.innerHTML=filtered.length?filtered.map(function(k){var p=admPlayersData[k]||{},active=k===sel.value;return '<button type="button" class="adm-player-row'+(active?' active':'')+'" data-player="'+esc(k)+'"><span class="adm-player-avatar">'+esc(String(p.name||k).trim().charAt(0).toUpperCase()||"?")+'</span><span class="adm-player-row-main"><b>'+esc(p.name||k)+'</b><small>@'+esc(k)+' · 🪙 '+(Number(p.coins)||0).toLocaleString("pt-PT")+'</small></span><span class="adm-player-row-state'+(p.adminSuspended?' suspended':'')+'">'+(p.adminSuspended?'Suspenso':'Ativo')+'</span></button>';}).join(""):'<div class="adm-player-empty">Não foram encontrados jogadores.</div>';
       dir.querySelectorAll("[data-player]").forEach(function(b){b.onclick=function(){sel.value=b.getAttribute("data-player");adminRenderPlayerDetails();dir.querySelectorAll(".adm-player-row").forEach(function(x){x.classList.toggle("active",x===b);});};});
     }
     adminRenderPlayerDetails();
@@ -3897,7 +4228,11 @@ function bindAdvancedAdmin(){
   setTimeout(loadAdminApplications,700);
   setTimeout(loadAdminSupport,500);
   bind("admPlayersRefresh","click",loadAdminPlayers);
-  bind("admPlayerSearch","input",loadAdminPlayers);
+  bind("admPlayerSearch","input",function(){loadAdminPlayers(true);});
+  bind("pmFilter","change",function(){loadAdminPlayers(true);});
+  bind("pmSort","change",function(){loadAdminPlayers(true);});
+  bind("pmExport","click",pmExportCsv);bind("pmAdd","click",function(){pmAdjust(1);});bind("pmSub","click",function(){pmAdjust(-1);});
+  bind("admVaultPay","click",adminVaultPay);bind("pmCopy","click",pmCopy);bind("pmNoteSave","click",pmSaveNote);
   bind("admPlayerSelect","change",function(){adminRenderPlayerDetails();var dir=$("admPlayerDirectory");if(dir)dir.querySelectorAll(".adm-player-row").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-player")===adminSelectedSlug());});});
   bind("admSaveCoins","click",adminSetPlayerCoins);
   bind("admRenameBtn","click",adminRenamePlayer);
@@ -4005,12 +4340,12 @@ function initAdminWorkspace(){
   var byTitle=function(part){return boxes.find(function(b){var h=b.querySelector('h3');return h&&h.textContent.toLowerCase().includes(part.toLowerCase());});};
   var groups=[
     {id:'overview',label:'Visão geral',icon:'▦',desc:'Resumo e estado geral da Caderneta.',nodes:[head,overview,stats]},
-    {id:'players',label:'Jogadores',icon:'👥',desc:'Contas, saldos, coleções e ferramentas de gestão.',nodes:[byTitle('Gestão de jogadores'),byTitle('Limpeza em massa'),byTitle('Reverter desde uma hora'),sections.find(function(x){return (x.textContent||'').includes('Adicionar moedas a um jogador');}),sections.find(function(x){return (x.textContent||'').includes('Prémio especial');})]},
+    {id:'players',label:'Jogadores',icon:'👥',desc:'Contas, saldos e coleções: ajustes individuais e ações em massa.',nodes:[byTitle('Gestão de jogadores'),byTitle('Limpeza em massa')]},
     {id:'moderation',label:'Moderação',icon:'🛡️',desc:'Denúncias, candidaturas de jogadores e comunicação.',nodes:[sections.find(function(x){return x.id==='admTeamManagement';}),byTitle('Candidaturas'),byTitle('Candidaturas à Staff'),byTitle('Denúncias'),byTitle('Enviar alerta')]},
     {id:'support',label:'Suporte',icon:'🎧',desc:'Responde aos pedidos de ajuda dos jogadores e resolve conversas.',nodes:[byTitle('Suporte')]},
-    {id:'cards',label:'Gestão de cromos',icon:'🎴',desc:'Simulação, atribuição, catálogo e histórico de cartas.',nodes:[sections.find(function(x){return (x.textContent||'').includes('Simulador de cromos');}),byTitle('Gestão de cartas individuais'),sections.find(function(x){return (x.textContent||'').includes('Histórico de cartas sacadas');}),sections.find(function(x){return (x.textContent||'').includes('Histórico de fusões especiais');}),sections.find(function(x){return (x.textContent||'').includes('Catálogo de cromos');})]},
+    {id:'cards',label:'Gestão de cromos',icon:'🎴',desc:'Simulação, atribuição, catálogo e histórico de cartas.',nodes:[sections.find(function(x){return (x.textContent||'').includes('Simulador de cromos');}),sections.find(function(x){return (x.textContent||'').includes('Prémio especial');}),sections.find(function(x){return (x.textContent||'').includes('Histórico de cartas sacadas');}),sections.find(function(x){return (x.textContent||'').includes('Histórico de fusões especiais');}),sections.find(function(x){return (x.textContent||'').includes('Catálogo de cromos');})]},
     {id:'events',label:'Eventos & torneios',icon:'🏆',desc:'Controla eventos globais e competições.',nodes:[sections.find(function(x){return (x.textContent||'').includes('Eventos da cidade');}),sections.find(function(x){return x.id==='admTournSection';})]},
-    {id:'economy',label:'Economia & casino',icon:'🪙',desc:'Equilíbrio económico e configurações do casino.',nodes:[byTitle('Economia e equilíbrio'),sections.find(function(x){return (x.textContent||'').includes('Configuração do casino');}),sections.find(function(x){return (x.textContent||'').includes('Códigos de recompensa');})]},
+    {id:'economy',label:'Economia & casino',icon:'🪙',desc:'Equilíbrio económico e configurações do casino.',nodes:[byTitle('Economia e equilíbrio'),sections.find(function(x){return (x.textContent||'').includes('Configuração do casino');}),byTitle('Reverter desde uma hora'),sections.find(function(x){return (x.textContent||'').includes('Códigos de recompensa');})]},
     {id:'logs',label:'Auditoria & registos',icon:'📋',desc:'Consulta as ações administrativas e os registos do sistema.',nodes:[control&&control.querySelector('#admAuditDetails')]}
   ];
   var shell=document.createElement('div');shell.className='adm-workspace';
@@ -4078,15 +4413,50 @@ async function adminEditCatalogCard(card){
   if(!isAdminAccount()){toast("Só o administrador principal pode editar o catálogo.");return;}
   adminCatalogDraft={card:card,photo:card.p||""};
   var modal=document.createElement("div");modal.id="adminCatalogEditor";modal.className="sg-edit-overlay";
-  modal.innerHTML='<div class="sg-edit-panel" role="dialog" aria-modal="true" aria-labelledby="adminCatalogTitle"><div class="sg-edit-head"><div><h2 id="adminCatalogTitle">✏️ Editar cromo do catálogo</h2><small>ID #'+Number(card.id)+' · As coleções dos jogadores não serão alteradas</small></div><button type="button" data-close aria-label="Fechar">✕</button></div><div class="sg-edit-grid"><div class="sg-edit-fields"><label>Nome do cromo<input name="name" maxlength="40" value="'+esc(card.n||"")+'"></label><label>Descrição / alcunha<textarea name="description" maxlength="300" rows="3">'+esc(card.t||"")+'</textarea></label><label>Raridade<select name="rarity">'+["comum","raro","epico","lendario","mitico","foil","secreto"].map(function(r){return '<option value="'+r+'"'+(r===rk(card)?' selected':'')+'>'+RAR[r].l+'</option>';}).join("")+'</select></label><label>Criador apresentado<input name="creator" maxlength="60" value="'+esc(card.creator||card.byName||card.by||"")+'"></label><label>Endereço da fotografia<input name="photoUrl" type="url" placeholder="https://…" value="'+(/^https?:\/\//i.test(card.p||"")?esc(card.p):"")+'"></label><label class="sg-edit-upload">Carregar nova fotografia<input name="photoFile" type="file" accept="image/*"></label><div class="sg-edit-actions"><button type="button" data-cancel>Cancelar</button><button type="button" class="sg-edit-save" data-save>💾 Guardar alterações</button></div></div><div class="sg-edit-preview-wrap"><b>Pré-visualização em direto</b><div class="sg-edit-preview"><img id="adminCatalogPreviewImg" alt="Pré-visualização"><strong id="adminCatalogPreviewName"></strong><span id="adminCatalogPreviewRarity"></span></div><small>O ID original é preservado para não quebrar inventários, batalhas ou fusões.</small></div></div></div>';
+  modal.innerHTML='<div class="sg-edit-panel" role="dialog" aria-modal="true" aria-labelledby="adminCatalogTitle"><div class="sg-edit-head"><div><h2 id="adminCatalogTitle">✏️ Editar cromo do catálogo</h2><small>ID #'+Number(card.id)+' · As coleções dos jogadores não serão alteradas</small></div><button type="button" data-close aria-label="Fechar">✕</button></div><div class="sg-edit-grid"><div class="sg-edit-fields"><label>Nome do cromo<input name="name" maxlength="40" value="'+esc(card.n||"")+'"></label><label>Descrição / alcunha<textarea name="description" maxlength="300" rows="3">'+esc(card.t||"")+'</textarea></label><label>Raridade<select name="rarity">'+["comum","raro","epico","lendario","mitico","foil","secreto"].map(function(r){return '<option value="'+r+'"'+(r===rk(card)?' selected':'')+'>'+RAR[r].l+'</option>';}).join("")+'</select></label><label>Criador apresentado<input name="creator" maxlength="60" value="'+esc(card.creator||card.byName||card.by||"")+'"></label><label>Endereço da fotografia<input name="photoUrl" type="url" placeholder="https://…" value="'+(/^https?:\/\//i.test(card.p||"")?esc(card.p):"")+'"></label><label class="sg-edit-upload">Carregar nova fotografia<input name="photoFile" type="file" accept="image/*"></label><div class="sg-edit-actions"><button type="button" data-cancel>Cancelar</button><button type="button" class="sg-edit-cancel" data-delete style="border-color:#e5483b88;color:#ff9b93">🗑️ Apagar cromo</button><button type="button" class="sg-edit-save" data-save>💾 Guardar alterações</button></div></div><div class="sg-edit-preview-wrap"><b>Pré-visualização em direto</b><div class="sg-edit-preview"><img id="adminCatalogPreviewImg" alt="Pré-visualização"><strong id="adminCatalogPreviewName"></strong><span id="adminCatalogPreviewRarity"></span></div><small>O ID original é preservado para não quebrar inventários, batalhas ou fusões.</small></div></div></div>';
   document.body.appendChild(modal);
   modal.querySelector('[data-close]').onclick=adminCatalogEditorClose;modal.querySelector('[data-cancel]').onclick=adminCatalogEditorClose;
   modal.addEventListener("click",function(e){if(e.target===modal)adminCatalogEditorClose();});
   modal.querySelectorAll('[name="name"],[name="rarity"]').forEach(function(el){el.addEventListener("input",adminCatalogPreview);});
   modal.querySelector('[name="photoUrl"]').addEventListener("input",function(){adminCatalogDraft.photo="";adminCatalogPreview();});
   modal.querySelector('[name="photoFile"]').addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;if(typeof sgResize==="function")sgResize(f,function(data){if(!adminCatalogDraft)return;adminCatalogDraft.photo=data;modal.querySelector('[name="photoUrl"]').value="";adminCatalogPreview();});else{var reader=new FileReader();reader.onload=function(){adminCatalogDraft.photo=reader.result;adminCatalogPreview();};reader.readAsDataURL(f);}});
-  modal.querySelector('[data-save]').onclick=adminSaveCatalogCard;
+  modal.querySelector('[data-save]').onclick=adminSaveCatalogCard;modal.querySelector('[data-delete]').onclick=function(){adminDeleteCatalogCard(card);};
   adminCatalogPreview();modal.querySelector('[name="name"]').focus();
+}
+/* Admin: apaga um cromo do catálogo e de todas as coleções. */
+async function adminDeleteCatalogCard(card){
+  if(!isAdminAccount()){toast("Só o administrador principal pode apagar cromos.");return;}
+  var cid=Number(card.id);
+  if(!confirm("Apagar o cromo «"+card.n+"» (#"+cid+")?\n\nVai desaparecer do jogo e das coleções de TODOS os jogadores. Não pode ser desfeito.")){return;}
+  var m=document.getElementById("adminCatalogEditor"),btn=m&&m.querySelector("[data-delete]");if(btn){btn.disabled=true;btn.textContent="A apagar…";}
+  try{
+    var pl=await api("GET","/players")||{},up={},holders=0;
+    Object.keys(pl).forEach(function(slug){
+      var p=pl[slug]||{},b="players/"+slug+"/",had=false;
+      ["got","cnt","evo","broken","cardLosses"].forEach(function(f){var o=p[f];if(o&&o[cid]!==undefined&&o[cid]!==null){up[b+f+"/"+cid]=null;if(f==="got")had=true;}});
+      if(Number(p.defenseCard)===cid)up[b+"defenseCard"]=0;
+      if(Array.isArray(p.defenseCards)&&p.defenseCards.map(Number).indexOf(cid)>=0)up[b+"defenseCards"]=p.defenseCards.map(Number).filter(function(v){return v!==cid;});
+      if(Number(p.lastId)===cid)up[b+"lastId"]=0;
+      if(had)holders++;
+    });
+    var stamp=nowMs();
+    if(card.community){
+      var cc=await api("GET","/customCards")||{},keys=Object.keys(cc).filter(function(k){return cc[k]&&Number(cc[k].id)===cid;});
+      keys.forEach(function(k){up["customCards/"+k]=null;});
+      up["customCardsVersion"]=stamp;
+      var sg=(typeof sgData!=="undefined"?sgData:[]).find(function(x){return x&&Number(x.cardId)===cid;});
+      if(sg){up["suggestions/"+sg.id+"/status"]="rejected";up["suggestions/"+sg.id+"/why"]="Cromo removido pelo admin";up["suggestions/"+sg.id+"/cardId"]=null;}
+      var ch=sgCcRead();keys.forEach(function(k){delete ch[k];});sgCcWrite(ch);
+    }else{
+      up["cardOverrides/"+cid+"/deleted"]=true;
+    }
+    var paths=Object.keys(up);
+    for(var i=0;i<paths.length;i+=50){var part={};paths.slice(i,i+50).forEach(function(k){part[k]=up[k];});await api("PATCH","/",part);}
+    [CHARACTERS,typeof STANDARD_CHARACTERS!=="undefined"?STANDARD_CHARACTERS:[]].forEach(function(arr){for(var j=arr.length-1;j>=0;j--)if(Number(arr[j].id)===cid)arr.splice(j,1);});
+    if(ME&&S){["got","cnt","evo"].forEach(function(f){if(S[f])delete S[f][cid];});}
+    await adminAudit("Apagou cromo do catálogo","",card.n+" (#"+cid+") · "+holders+" jogador(es) tinham-no");
+    adminCatalogEditorClose();try{render();}catch(e){}renderAdmin();toast("🗑️ Cromo apagado.");
+  }catch(e){if(btn){btn.disabled=false;btn.textContent="🗑️ Apagar cromo";}toast("Não foi possível apagar: "+(e&&e.message?e.message:"erro"));}
 }
 async function adminSaveCatalogCard(){
   var m=document.getElementById("adminCatalogEditor"),d=adminCatalogDraft;if(!m||!d||!isAdminAccount())return;
@@ -4236,7 +4606,7 @@ $("adminNavBtn").onclick=function(){
 };
 
 /* ===== Online: contas, amigos e trocas ===== */
-var DB="https://cromosvm-default-rtdb.europe-west1.firebasedatabase.app";
+var DB="/db";
 function api(m,p,b){return fetch(DB+p+".json",{method:m,headers:{"Content-Type":"application/json"},body:b===undefined?undefined:JSON.stringify(b)}).then(async function(r){var raw=await r.text(),data=null;try{data=raw?JSON.parse(raw):null;}catch(_e){data=raw;}if(!r.ok){var detail=(data&&typeof data==="object"&&(data.error||data.message))||raw||"Sem detalhe do Firebase";throw new Error("HTTP "+r.status+": "+String(detail).slice(0,220));}return data;});}
 
 
@@ -5458,13 +5828,16 @@ function show(v){
   if(v==="Friends")loadFriends();
   if(v==="Chat")loadChat();
   if(v==="Trades")loadTrades();
-  if(v==="Battle")loadBattle();
+  if(v==="Battle"){
+    refreshClanBadgeCache(true).then(function(){if(curV==="Battle")loadBattle();});
+  }
   if(v==="Base")loadBase();
   if(v==="Raid")loadRaids();
   if(v==="Battlefield" && !$("vBattlefield").innerHTML)$("vBattlefield").innerHTML='<div class="battlefield-screen"><div class="bf-stands"></div><div class="bf-banner">🏆 ARENA 🏆</div><h2 class="bf-title">⚔️ CAMPO DE BATALHA</h2><p class="bf-details">Escolhe um adversário na aba Batalha para começar.</p><button class="again" id="bfGoBattle">Ir para a arena</button></div>';
   if(v==="Battlefield" && $("bfGoBattle"))$("bfGoBattle").onclick=function(){show("Battle");};
   if(v==="Shop"){renderShop();loadShopHist();}
   if(v==="Casino")renderCasino();
+  if(v==="Cofre")renderCofre();
   if(v==="Suggest")loadSuggest();
   if(v==="Staff")loadStaff();
   if(v==="Fusion")renderFusion();
@@ -5488,6 +5861,11 @@ window.addEventListener("hashchange",function(){
   }
 });
 Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(b){b.onclick=function(){var v=b.getAttribute("data-v");if(v==="Admin")toggleAdminAccess();else show(v);};});
+(function(){var w=document.getElementById("dbWarn");if(!w)return;
+  try{if(sessionStorage.getItem("dbWarnX")==="1")w.hidden=true;}catch(e){}
+  document.getElementById("dbWarnGo").onclick=function(){show("Shop");};
+  document.getElementById("dbWarnX").onclick=function(){w.hidden=true;try{sessionStorage.setItem("dbWarnX","1");}catch(e){}};
+})();
 
 /* ===== ABA BATALHA + WIN STREAK + HISTÓRICO GLOBAL + LIMITE 4/24H & 1/DIA POR PESSOA ===== */
 function getStreakTier(st){
@@ -5674,7 +6052,7 @@ async function loadRanking(){
   try{
     var res=await Promise.all([api("GET","/players"),api("GET","/presence")]);
     rankData=res[0]||{};presenceCache=res[1]||presenceCache||{};
-    try{var mk=await api("GET",INV_MKT_PATH);INV_MKT=(mk&&typeof mk==="object")?{p:Math.max(0,Number(mk.p)||0),hist:(mk.hist&&typeof mk.hist==="object")?mk.hist:{}}:{p:0,hist:{}};}catch(e){}
+    try{await invLoadMkts();}catch(e){}
   }catch(e){box.innerHTML='<p class="sub">Sem ligação.</p>';return;}
   renderRanking();
 }
@@ -7814,7 +8192,7 @@ function rlLabel(n){return n===37?"00":String(n);}
 function rlColor(n){return(n===0||n===37)?"green":(RL_RED.indexOf(n)>-1?"red":"black");}
 function rlLeft(){return S.rlDay===today()?Math.max(0,RL_DAILY-(S.rlCount||0)):RL_DAILY;}
 function rlTotal(){var t=0;Object.keys(rlBets).forEach(function(k){t+=rlBets[k];});return t;}
-function rlMult(k){var c=k.charAt(0);return c==="n"?36:(c==="d"||c==="c")?3:2;}
+function rlMult(k){var c=k.charAt(0);return c==="n"?RL_PN:(c==="d"||c==="c")?RL_P3:RL_P2;}
 function rlWins(k,n){
   if(k.charAt(0)==="n")return +k.slice(2)===n;
   if(n===0||n===37)return false;
@@ -7850,6 +8228,7 @@ function casinoRecord(game,bet,payout,detail){
   var net=(Number(payout)||0)-(Number(bet)||0);
   var rec={name:ME.name,slug:ME.slug,game:game,bet:Number(bet)||0,payout:Number(payout)||0,net:net,detail:detail||"",t:nowMs()};
   api("POST","/casinoHistory",rec).catch(function(){});
+  if(net<0)vaultDeposit(game,-net);
   casinoHistList.unshift(rec);casinoHistList=casinoHistList.slice(0,20);casinoRenderHistory();
 }
 function casinoRenderHistory(){
@@ -8020,8 +8399,8 @@ function bjFinish(result,message){
   }
   BJ.status=result;BJ.busy=false;
   var payout=0;
-  if(result==="blackjack")payout=Math.floor(BJ.bet*2.5);
-  else if(result==="win")payout=BJ.bet*2;
+  if(result==="blackjack")payout=Math.floor(BJ.bet*BJ_NAT);
+  else if(result==="win")payout=Math.floor(BJ.bet*BJ_WIN);
   else if(result==="push")payout=BJ.bet;
   var before=S.coins||0;
   S.coins=before+payout;
@@ -8303,7 +8682,7 @@ async function slSpin(){
 /* ---------- 🎲 DADOS (acima / abaixo) ---------- */
 var DC={mode:"under",t:50,last:null};
 function dcChance(){return DC.mode==="under"?DC.t:100-DC.t;}
-function dcMult(){return Math.floor(96/dcChance()*100)/100;}
+function dcMult(){return Math.floor(DC_RTP/dcChance()*100)/100;}
 function dcInfo(){
   var e=$("dcInfo");if(!e)return;
   e.innerHTML='Ganhas se o dado (1–100) for <b>'+(DC.mode==="under"?"≤ ":"> ")+DC.t+'</b> · Chance <b>'+dcChance()+'%</b> · Pagamento <b>'+mgX(dcMult())+'</b>';
@@ -8440,7 +8819,7 @@ function hlNewCard(){
   return HL.shoe.pop();
 }
 function hlP(dir){return dir==="hi"?(4*(13-HL.card.r))/51:(4*(HL.card.r-1))/51;}
-function hlStep(dir){var p=hlP(dir);return p>0?0.95*(48/51)/p:0;}
+function hlStep(dir){var p=hlP(dir);return p>0?HL_RTP/100*(48/51)/p:0;}
 function hlShowCard(animate){
   var b=$("hlCard");if(!b)return;
   b.innerHTML="";
@@ -8488,7 +8867,7 @@ function hlGuess(dir){
     mgMsg(HL.msg,HL.cls);hlShowCard(true);hlCtl();return;
   }
   if(win){
-    HL.mult*=0.95*(48/51)/p;HL.streak++;
+    HL.mult*=HL_RTP/100*(48/51)/p;HL.streak++;
     if(HL.mult>=HL_CAP){HL.mult=HL_CAP;HL.msg="Saiu "+lbl+" — acertaste!";hlShowCard(true);hlCash();return;}
     HL.msg="Saiu "+lbl+" — acertaste! Multiplicador "+mgX(HL.mult)+".";HL.cls="";
     mgMsg(HL.msg);hlShowCard(true);hlCtl();
@@ -8531,7 +8910,7 @@ async function cnFlip(){
   if(MG.busy)return;
   var bet=mgReadBet();if(!bet)return;
   if(!mgTake(bet))return;MG.busy=true;
-  var pick=CN.pick,res=Math.random()<0.5?"cara":"coroa";
+  var pick=CN.pick,res=(Math.random()*100<CN_CHANCE)?pick:(pick==="cara"?"coroa":"cara");
   ["cnCara","cnCoroa"].forEach(function(id){var e=$(id);if(e)e.disabled=true;});
   cnCtl();mgMsg("A moeda está no ar…");
   var coin=$("cnCoin");
@@ -8542,7 +8921,7 @@ async function cnFlip(){
   ["cnCara","cnCoroa"].forEach(function(id){var e=$(id);if(e)e.disabled=false;});
   var nome=res==="cara"?"Cara":"Coroa";
   if(res===pick){
-    var payout=Math.floor(bet*1.95);
+    var payout=Math.floor(bet*CN_PAY);
     mgPay(payout,bet,"na Cara ou Coroa");
     mgMsg("Saiu "+nome+"! Ganhaste "+payout+" moedas.","win");mgFlash(true);
   }else{mgLose(bet,"Cara ou Coroa: lado errado");mgMsg("Saiu "+nome+". Perdeste a aposta.","loss");mgFlash(false);}
@@ -8554,7 +8933,7 @@ var TR={last:-1,busy:false};
 function renderTreasure(){
   var box=$("vMini");if(!box)return;
   var cells='';for(var i=0;i<12;i++)cells+='<button type="button" class="treasure-chest" data-chest="'+i+'"'+(TR.busy?' disabled':'')+'>🧰</button>';
-  box.innerHTML=mgWrap("🗝️ Cofre Misterioso","Aposta e escolhe apenas um dos 12 cofres. Há 1 prémio pequeno, 1 jackpot e 10 armadilhas.",'<div class="treasure-grid" id="trGrid">'+cells+'</div>','<div id="mgCtl"></div>',"Probabilidades: 10/12 perdes a aposta; 1/12 recebes ×2; 1/12 recebes ×7. Retorno médio teórico de 75%, antes de arredondamentos.");
+  box.innerHTML=mgWrap("🗝️ Cofre Misterioso","Aposta e escolhe apenas um dos 12 cofres.",'<div class="treasure-grid" id="trGrid">'+cells+'</div>','<div id="mgCtl"></div>',"Probabilidades: jackpot "+TR_J+"% (×"+TR_JM+"); prémio pequeno "+TR_S+"% (×"+TR_SM+"); caso contrário perdes a aposta.");
   mgMsg("Escolhe a aposta e abre um cofre.");trCtl();
 }
 function trCtl(){
@@ -8568,11 +8947,11 @@ async function trOpen(index){
   var bet=mgReadBet();if(!bet)return;
   if(!mgTake(bet))return;TR.busy=true;trCtl();mgMsg("A abrir o cofre…");
   await mgSleep(650);
-  var roll=Math.random(),mult=roll<1/12?7:(roll<2/12?2:0);
+  var roll=Math.random(),jack=roll*100<TR_J,mult=jack?TR_JM:(roll*100<TR_J+TR_S?TR_SM:0);
   var buttons=document.querySelectorAll("[data-chest]");
-  buttons.forEach(function(b,i){b.disabled=true;if(i===index)b.textContent=mult===7?"💎":(mult===2?"🪙":"💀");else b.textContent="🔒";});
+  buttons.forEach(function(b,i){b.disabled=true;if(i===index)b.textContent=jack?"💎":(mult?"🪙":"💀");else b.textContent="🔒";});
   TR.busy=false;
-  if(mult){var payout=Math.floor(bet*mult);mgPay(payout,bet,"no Cofre Misterioso");mgMsg((mult===7?"JACKPOT! Encontraste o cofre lendário! ":"Encontraste moedas! ")+"Recebes "+payout+" moedas (×"+mult+").","win");mgFlash(true);}
+  if(mult){var payout=Math.floor(bet*mult);mgPay(payout,bet,"no Cofre Misterioso");mgMsg((jack?"JACKPOT! Encontraste o cofre lendário! ":"Encontraste moedas! ")+"Recebes "+payout+" moedas (×"+mult+").","win");mgFlash(true);}
   else{mgLose(bet,"Cofre: armadilha");mgMsg("Armadilha! Perdeste "+bet+" moedas. A sorte não esteve do teu lado.","loss");mgFlash(false);}
   var ctl=$("mgCtl");if(ctl){ctl.innerHTML=mgBetHtml(false)+'<div class="bj-controls"><button id="trAgain">🔄 Nova tentativa</button></div>';mgBindBet();$("trAgain").onclick=renderTreasure;}
 }
@@ -8584,7 +8963,7 @@ var SC_SYMBOLS=["🍒","🍋","🍇","⭐","🔔","💎","🍀","🍉","🍊","�
 function renderScratch(){
   var box=$("vMini");if(!box)return;
   var cells='';for(var i=0;i<9;i++)cells+='<button type="button" class="sc-cell'+(SC.opened[i]?' revealed':'')+'" data-scratch="'+i+'" '+((SC.opened[i]||SC.done)?'disabled':'')+'>'+(SC.opened[i]?(SC.symbols[i]||'❔'):'❓')+'</button>';
-  box.innerHTML=mgWrap("🎟️ Raspadinha","Compra uma raspadinha e revela os nove símbolos. Só ganhas se aparecerem exatamente três símbolos iguais.",'<div class="sc-ticket" id="scTicket">'+cells+'</div>','<div id="mgCtl"></div>',"Exatamente 3 símbolos iguais pagam ×6. Pares, 4 ou mais iguais não dão prémio.");
+  box.innerHTML=mgWrap("🎟️ Raspadinha","Compra uma raspadinha e revela os nove símbolos. Só ganhas se aparecerem exatamente três símbolos iguais.",'<div class="sc-ticket" id="scTicket">'+cells+'</div>','<div id="mgCtl"></div>',"Exatamente 3 símbolos iguais pagam ×"+SC_MULT+". Pares, 4 ou mais iguais não dão prémio.");
   mgMsg(SC.done?"Raspadinha concluída. Podes comprar outra.":(SC.bet?"Revela as casas que faltam!":"Escolhe a aposta e compra uma raspadinha."),SC.done?"push":"");scCtl();
 }
 function scCtl(){
@@ -8594,15 +8973,45 @@ function scCtl(){
   var all=$("scRevealAll");if(all)all.onclick=function(){for(var i=0;i<9;i++)if(!SC.opened[i])scReveal(i);};
   Array.prototype.forEach.call(document.querySelectorAll('[data-scratch]'),function(b){b.onclick=function(){scReveal(Number(b.getAttribute('data-scratch')));};});
 }
-function scBuy(){if(SC.bet&&!SC.done)return;var bet=mgReadBet();if(!bet||!mgTake(bet))return;SC={busy:false,opened:[],symbols:Array.from({length:9},function(){return SC_SYMBOLS[Math.floor(Math.random()*SC_SYMBOLS.length)];}),bet:bet,done:false};renderScratch();mgMsg("Boa sorte! Raspa as casas para revelar os símbolos.");}
+function scBuy(){if(SC.bet&&!SC.done)return;var bet=mgReadBet();if(!bet||!mgTake(bet))return;SC={busy:false,opened:[],symbols:scGen(),bet:bet,done:false};renderScratch();mgMsg("Boa sorte! Raspa as casas para revelar os símbolos.");}
 function scReveal(i){if(!SC.bet||SC.done||SC.opened[i])return;SC.opened[i]=true;var b=document.querySelector('[data-scratch="'+i+'"]');if(b){b.textContent=SC.symbols[i];b.classList.add('revealed');b.disabled=true;}
-  if(SC.opened.filter(Boolean).length===9){var counts={};SC.symbols.forEach(function(x){counts[x]=(counts[x]||0)+1;});var best=Math.max.apply(null,Object.keys(counts).map(function(k){return counts[k];}));var mult=best===3?6:0,payout=Math.floor(SC.bet*mult);SC.done=true;
+  if(SC.opened.filter(Boolean).length===9){var counts={};SC.symbols.forEach(function(x){counts[x]=(counts[x]||0)+1;});var best=Math.max.apply(null,Object.keys(counts).map(function(k){return counts[k];}));var mult=best===3?SC_MULT:0,payout=Math.floor(SC.bet*mult);SC.done=true;
     if(payout){mgPay(payout,SC.bet,"na Raspadinha");mgMsg("🎉 TRÊS IGUAIS!"+" Recebes "+payout+" moedas (×"+mult+").",mult>=1?"win":"loss");mgFlash(mult>=1);}
     else{mgLose(SC.bet,"Raspadinha: sem combinação");mgMsg("Não houve combinação. Perdeste "+SC.bet+" moedas.","loss");mgFlash(false);}scCtl();
   }
 }
 
 /* ---------- ⚙️ ADMIN: gestão do Casino (configuração global) ---------- */
+var CC_X=[
+["slScale","🎰 Slots — prémios (% da tabela)",10,500,100],
+["dcRtp","🎲 Dados — retorno ao jogador (%)",50,99.9,96],
+["cnChance","🪙 Cara ou Coroa — probabilidade de ganhar (%)",1,99,50],
+["cnPay","🪙 Cara ou Coroa — pagamento (×)",1.01,50,1.95],
+["trJack","🗝️ Cofre — chance do jackpot (%)",0,50,8.33],
+["trJackM","🗝️ Cofre — multiplicador do jackpot (×)",1,1000,7],
+["trSmall","🗝️ Cofre — chance do prémio pequeno (%)",0,50,8.33],
+["trSmallM","🗝️ Cofre — multiplicador do prémio pequeno (×)",1,1000,2],
+["scWin","🎟️ Raspadinha — probabilidade de ganhar (%)",0,100,11.2],
+["scMult","🎟️ Raspadinha — multiplicador (×)",1,1000,6],
+["rlPn","🎡 Roleta — pagamento número (×)",2,500,36],
+["rlP3","🎡 Roleta — pagamento dúzia/coluna (×)",1.5,50,3],
+["rlP2","🎡 Roleta — pagamento cor/par/metade (×)",1.5,20,2],
+["bjNat","🃏 Blackjack — pagamento do natural (× total)",1,5,2.5],
+["bjWin","🃏 Blackjack — pagamento da vitória (× total)",1,3,2],
+["hlRtp","🔼 Hi-Lo — retorno por palpite (%)",50,100,95],
+["hrRtp","🏇 Cavalos — retorno ao jogador (%)",50,99,92],
+["hrMax","🏇 Cavalos — aposta máxima",1,100000,500],
+["hr0","🏇 Força — Relâmpago",1,100,30],["hr1","🏇 Força — Trovão",1,100,24],["hr2","🏇 Força — Furacão",1,100,18],
+["hr3","🏇 Força — Estrela",1,100,14],["hr4","🏇 Força — Sombra",1,100,9],["hr5","🏇 Força — Pirata",1,100,5]
+];
+var CC_PRE_X={dificil:{slScale:85,dcRtp:92,cnChance:48,cnPay:1.9,trJack:6,trSmall:7,scWin:11.2,scMult:5,rlPn:35,bjNat:2.2,hlRtp:92,hrRtp:85,hrMax:250},
+ brutal:{slScale:65,dcRtp:88,cnChance:45,cnPay:1.85,trJack:4,trSmall:5,scWin:11.2,scMult:4,rlPn:30,rlP3:2.8,rlP2:1.9,bjNat:2,hlRtp:88,hrRtp:75,hrMax:100}};
+var DC_RTP=96,CN_CHANCE=50,CN_PAY=1.95,TR_J=100/12,TR_JM=7,TR_S=100/12,TR_SM=2,SC_WIN=11.2,SC_MULT=6,RL_PN=36,RL_P3=3,RL_P2=2,BJ_NAT=2.5,BJ_WIN=2,HL_RTP=95;
+function ccXHtml(){
+  return '<section class="cc-config-card" style="grid-column:1/-1"><div class="cc-card-title"><span>🎛️</span><div><h3>Probabilidades e prémios de todos os jogos</h3><p>Tudo o que estava fixo no código agora é editável. Valores mais baixos = casa ganha mais.</p></div></div><div class="cc-fields">'+
+  CC_X.map(function(x){return '<label class="cc-field"><span>'+x[1]+'</span><input id="ccx_'+x[0]+'" type="number" step="any" autocomplete="off"></label>';}).join("")+'</div><p class="cc-info">Cavalos: a probabilidade de cada cavalo vencer é a sua força a dividir pela soma das forças (as odds ajustam-se sozinhas). Roleta: a roda mantém 0 e 00; o pagamento controla a vantagem da casa.</p></section>';
+}
+function scGen(){var win=Math.random()*100<SC_WIN,s;for(var n=0;n<800;n++){var c={},i;s=[];for(i=0;i<9;i++){var x=SC_SYMBOLS[Math.floor(Math.random()*SC_SYMBOLS.length)];s.push(x);c[x]=(c[x]||0)+1;}var best=Math.max.apply(null,Object.keys(c).map(function(k){return c[k];}));if((best===3)===win)return s;}return s;}
 var CC_DEF={mOpts:[1,3,5,10],mEdge:3,mCap:500,cEdge:3,cRate:0.11,cCap:200,maxBet:500,bjMaxBet:500,rlMax:30,rlMaxNum:2,rlDaily:100,hlCap:100};
 var CC_PRE={
   normal:CC_DEF,
@@ -8616,11 +9025,11 @@ function ccClean(r){
   var o=(Array.isArray(r.mOpts)?r.mOpts:String(r.mOpts||"").split(/[ ,;]+/)).map(Number).filter(function(n){return Number.isInteger(n)&&n>=1&&n<=24;});
   o=o.filter(function(n,i){return o.indexOf(n)===i;}).sort(function(a,b){return a-b;}).slice(0,6);
   if(!o.length)o=CC_DEF.mOpts.slice();
-  return {mOpts:o,mEdge:ccNum(r.mEdge,0,50,CC_DEF.mEdge),mCap:ccNum(r.mCap,2,10000,CC_DEF.mCap),
+  var out={mOpts:o,mEdge:ccNum(r.mEdge,0,50,CC_DEF.mEdge),mCap:ccNum(r.mCap,2,10000,CC_DEF.mCap),
     cEdge:ccNum(r.cEdge,0,50,CC_DEF.cEdge),cRate:ccNum(r.cRate,0.03,0.5,CC_DEF.cRate),cCap:ccNum(r.cCap,2,10000,CC_DEF.cCap),
     maxBet:Math.floor(ccNum(r.maxBet,1,100000,CC_DEF.maxBet)),bjMaxBet:Math.floor(ccNum(r.bjMaxBet,1,100000,CC_DEF.bjMaxBet)),
     rlMax:Math.floor(ccNum(r.rlMax,1,100000,CC_DEF.rlMax)),rlMaxNum:Math.floor(ccNum(r.rlMaxNum,1,10000,CC_DEF.rlMaxNum)),
-    rlDaily:Math.floor(ccNum(r.rlDaily,1,10000,CC_DEF.rlDaily)),hlCap:Math.floor(ccNum(r.hlCap,2,10000,CC_DEF.hlCap))};
+    rlDaily:Math.floor(ccNum(r.rlDaily,1,10000,CC_DEF.rlDaily)),hlCap:Math.floor(ccNum(r.hlCap,2,10000,CC_DEF.hlCap))};CC_X.forEach(function(x){out[x[0]]=ccNum(r[x[0]],x[2],x[3],x[4]);});return out;
 }
 function ccApply(){
   if(!CCFG)return;
@@ -8628,6 +9037,9 @@ function ccApply(){
   RL_MAX=CCFG.rlMax;RL_MAX_NUM=CCFG.rlMaxNum;RL_DAILY=CCFG.rlDaily;HL_CAP=CCFG.hlCap;
   if(!MN.active){MN_OPTS=CCFG.mOpts.slice();MN_EDGE=1-CCFG.mEdge/100;MN_CAP=CCFG.mCap;}
   if(CR.st!=="run"){CR_EDGE=1-CCFG.cEdge/100;CR_RATE=CCFG.cRate;CR_CAP=CCFG.cCap;}
+  var C=CCFG;DC_RTP=C.dcRtp;CN_CHANCE=C.cnChance;CN_PAY=C.cnPay;TR_J=C.trJack;TR_JM=C.trJackM;TR_S=C.trSmall;TR_SM=C.trSmallM;SC_WIN=C.scWin;SC_MULT=C.scMult;RL_PN=C.rlPn;RL_P3=C.rlP3;RL_P2=C.rlP2;BJ_NAT=C.bjNat;BJ_WIN=C.bjWin;HL_RTP=C.hlRtp;
+  if(!ccApply.b)ccApply.b=Object.assign({},SL_TRIPLE);Object.keys(ccApply.b).forEach(function(k){SL_TRIPLE[k]=Math.round(ccApply.b[k]*C.slScale)/100;});
+  if(typeof HR_CFG!=="undefined"){HR_CFG.rtp=C.hrRtp/100;HR_CFG.maxBet=C.hrMax;HR_CFG.horses.forEach(function(h,i){if(C["hr"+i])h.str=C["hr"+i];});}
 }
 function ccLoad(){
   return api("GET","/config/casino").then(function(r){CCFG=ccClean(r||CC_DEF);ccApply();admCasinoRender();})
@@ -8637,13 +9049,13 @@ function ccFill(c){
   $("ccMOpts").value=c.mOpts.join(", ");$("ccMEdge").value=c.mEdge;$("ccMCap").value=c.mCap;
   $("ccCEdge").value=c.cEdge;$("ccCRate").value=c.cRate;$("ccCCap").value=c.cCap;
   $("ccMax").value=c.maxBet;$("ccBJMax").value=c.bjMaxBet;$("ccRLMax").value=c.rlMax;
-  $("ccRLNum").value=c.rlMaxNum;$("ccRLDaily").value=c.rlDaily;$("ccHLCap").value=c.hlCap;
+  $("ccRLNum").value=c.rlMaxNum;$("ccRLDaily").value=c.rlDaily;$("ccHLCap").value=c.hlCap;CC_X.forEach(function(x){var e=$("ccx_"+x[0]);if(e)e.value=c[x[0]];});
 }
 function ccRead(){
-  return ccClean({mOpts:$("ccMOpts").value,mEdge:$("ccMEdge").value,mCap:$("ccMCap").value,
+  var rawX={};CC_X.forEach(function(x){var e=$("ccx_"+x[0]);rawX[x[0]]=e?e.value:undefined;});return ccClean(Object.assign(rawX,{mOpts:$("ccMOpts").value,mEdge:$("ccMEdge").value,mCap:$("ccMCap").value,
     cEdge:$("ccCEdge").value,cRate:$("ccCRate").value,cCap:$("ccCCap").value,maxBet:$("ccMax").value,
     bjMaxBet:$("ccBJMax").value,rlMax:$("ccRLMax").value,rlMaxNum:$("ccRLNum").value,
-    rlDaily:$("ccRLDaily").value,hlCap:$("ccHLCap").value});
+    rlDaily:$("ccRLDaily").value,hlCap:$("ccHLCap").value}));
 }
 function ccSay(t){var m=$("ccMsg");if(m)m.textContent=t;}
 function ccSave(){
@@ -8669,11 +9081,11 @@ function admCasinoRender(){
       '<section class="cc-config-card"><div class="cc-card-title"><span>🪙</span><div><h3>Limites gerais</h3><p>Controla quanto pode ser apostado.</p></div></div><div class="cc-fields">'+f("Aposta máxima — Slots, Dados, Minas, Hi-Lo, Cara ou Coroa, Crash, Cofre e Raspadinha","ccMax")+f("Aposta máxima — Blackjack","ccBJMax")+f("Aposta máxima por giro — Roleta","ccRLMax")+f("Máximo por número — Roleta","ccRLNum")+f("Giros diários por jogador — Roleta","ccRLDaily")+'</div></section>'+
       '<section class="cc-config-card"><div class="cc-card-title"><span>💣</span><div><h3>Minas</h3><p>Dificuldade, risco e prémio máximo.</p></div></div><div class="cc-fields">'+f("Número de minas disponíveis (1–24, até 6 opções)","ccMOpts","text","Separadas por vírgulas. Ex.: 1, 3, 5, 10")+f("Margem da casa (%)","ccMEdge")+f("Multiplicador máximo (×)","ccMCap")+'</div></section>'+
       '<section class="cc-config-card"><div class="cc-card-title"><span>📈</span><div><h3>Crash</h3><p>Margem e velocidade da subida.</p></div></div><div class="cc-fields">'+f("Margem da casa (%)","ccCEdge")+f("Velocidade da subida (0,03–0,5)","ccCRate")+f("Multiplicador máximo (×)","ccCCap")+'</div></section>'+
-      '<section class="cc-config-card"><div class="cc-card-title"><span>🔼</span><div><h3>Hi-Lo</h3><p>Limite do multiplicador acumulado.</p></div></div><div class="cc-fields">'+f("Multiplicador máximo (×)","ccHLCap")+'</div><p class="cc-info">Os restantes jogos mantêm as probabilidades e tabelas de prémios atualmente definidas no próprio jogo.</p></section>'+
-      '</div><div class="cc-footer"><div><b>As alterações não são aplicadas automaticamente.</b><small>Carrega em guardar para publicar a configuração para todos os jogadores.</small></div><div class="cc-actions"><button type="button" id="ccReset">↩️ Repor padrões</button><button type="button" id="ccSave">💾 Guardar para todos</button></div></div><p class="cc-message" id="ccMsg">Configuração carregada. Revê os valores antes de guardar.</p></div>';
+      '<section class="cc-config-card"><div class="cc-card-title"><span>🔼</span><div><h3>Hi-Lo</h3><p>Limite do multiplicador acumulado.</p></div></div><div class="cc-fields">'+f("Multiplicador máximo (×)","ccHLCap")+'</div><p class="cc-info">Limites e perfis rápidos. As probabilidades de cada jogo estão no painel abaixo.</p></section>'+
+      ccXHtml()+'</div><div class="cc-footer"><div><b>As alterações não são aplicadas automaticamente.</b><small>Carrega em guardar para publicar a configuração para todos os jogadores.</small></div><div class="cc-actions"><button type="button" id="ccReset">↩️ Repor padrões</button><button type="button" id="ccSave">💾 Guardar para todos</button></div></div><p class="cc-message" id="ccMsg">Configuração carregada. Revê os valores antes de guardar.</p></div>';
     box.setAttribute("data-built","1");box.oninput=function(){ccDirty=true;};
     Array.prototype.forEach.call(box.querySelectorAll("[data-p]"),function(b){
-      b.onclick=function(){ccFill(ccClean(CC_PRE[b.getAttribute("data-p")]));ccDirty=true;ccSay("Perfil carregado — confirma os valores e guarda para aplicar.");ccSummary();};
+      b.onclick=function(){var pn=b.getAttribute("data-p");ccFill(ccClean(Object.assign({},CC_PRE[pn],CC_PRE_X[pn]||{})));ccDirty=true;ccSay("Perfil carregado — confirma os valores e guarda para aplicar.");ccSummary();};
     });
     $("ccSave").onclick=ccSave;
     $("ccReset").onclick=function(){ccFill(ccClean(CC_DEF));ccDirty=true;ccSay("Valores padrão carregados — guarda para aplicar.");ccSummary();};
@@ -9083,7 +9495,7 @@ function rlSpin(){
   if(rlLeft()<=0){toast("Já fizeste "+RL_DAILY+" giros hoje. Volta amanhã!");return;}
   if(total>RL_MAX||total>(S.coins||0)){toast("Aposta inválida ou moedas insuficientes.");return;}
   var i=Math.floor(Math.random()*RL_ORDER.length),n=RL_ORDER[i],payout=0;
-  Object.keys(rlBets).forEach(function(k){if(rlWins(k,n))payout+=rlBets[k]*rlMult(k);});
+  Object.keys(rlBets).forEach(function(k){if(rlWins(k,n))payout+=Math.floor(rlBets[k]*rlMult(k));});
   var net=payout-total;payout=total+net;
   var rec={name:ME.name,slug:ME.slug,num:rlLabel(n),color:rlColor(n),bet:total,payout:payout,net:net,desc:rlDesc(rlBets),t:nowMs()};
   rlPrev=JSON.parse(JSON.stringify(rlBets));
@@ -9094,6 +9506,7 @@ function rlSpin(){
   rlBusy=true;rlPending=net;
   save(); /* guarda já: recarregar a página não anula uma derrota */
   api("POST","/roulette",rec).catch(function(){});
+  if(net<0)vaultDeposit("Roleta",-net);
   Array.prototype.forEach.call($("vRoulette").querySelectorAll("button"),function(b){b.disabled=true;});
   var a=360/RL_ORDER.length;
   rlRot=Math.ceil(rlRot/360)*360+360*5+(360-(i+0.5+(Math.random()-0.5)*0.7)*a);
@@ -10248,81 +10661,109 @@ async function checkFirstCompletionSecret(){
 
 /* Feed global: primeira leitura e atualização periódica */
 refreshGlobalFeed();
-/* ===== 💹 INVESTIMENTOS: depósitos a prazo + ação =====
-   Os dados ficam em /players/<slug>/invest, FORA do save(), para o jogo nunca os sobrescrever.
-   Todas as alterações ao saldo são transações sobre o valor atual da Firebase (ETag + retry). */
-var INV_MAX_ACTIVE=3,INV_CAP=10000,INV_MIN=10,INV_FEE=0.02,INV_SLOT=5*60*1000;
-var INV_TERMS=[{id:"1h",ms:HOUR_MS,pct:1,l:"1 hora"},{id:"6h",ms:6*HOUR_MS,pct:8,l:"6 horas"},{id:"24h",ms:24*HOUR_MS,pct:40,l:"24 horas"}];
-var INV_STOCKS=[{id:"CUQ",name:"Índice Geral",ico:"📈",base:50}];
-var INV_RANGES=[{n:96,l:"8 h"},{n:288,l:"24 h"},{n:864,l:"3 dias"}],invRange=96;
-var INV={deposits:{},stocks:{}},invBusy=false,invTerm="6h",invAmtVal="",invQtyVal="1",invLastSlot=0,invCond=true;
+/* ===== 💹 INVESTIMENTOS: bolsa realista (8 ativos) + depósitos a prazo =====
+   Os dados ficam em /players/<slug>/invest, FORA do save(). Todas as alterações ao saldo são transações (ETag + retry).
+   Preços: gerados de forma determinística (todos os jogadores veem o mesmo preço) por um passeio aleatório com
+   fator de mercado comum (beta), reversão à média, volatilidade que agrupa-se, saltos por notícias e regimes de mercado.
+   Procura dos jogadores: /invmarket/<ID> = {p: ações em circulação, hist:{s<slot>:p}} com impacto pequeno e comissões. */
+var INV_MAX_DEP=3,INV_CAP=20000,INV_MIN=100,INV_FEE=0.005,INV_PEN=0.01,INV_SLOT=5*60*1000,INV_DIV_MIN=6*60*60*1000;
+var INV_TERMS=[{id:"d1",ms:24*HOUR_MS,pct:0.5,l:"1 dia"},{id:"d3",ms:72*HOUR_MS,pct:2,l:"3 dias"},{id:"d7",ms:168*HOUR_MS,pct:5,l:"7 dias"}];
+/* v = volatilidade diária típica (%), beta = sensibilidade ao mercado, kap = reversão à média, mu = crescimento por bloco,
+   pjD = saltos/dia, js = tamanho do salto, dn = probabilidade de o salto ser negativo, y = dividendo por dia, liq = profundidade do mercado (🪙) */
+var INV_STOCKS=[
+ {id:"CUQ",name:"Índice Geral",ico:"📈",cat:"ETF",base:50,etf:true,liq:250000,y:0.0005,risk:"Médio",d:"Cesto que replica Banco, Tecnologia, Energia, Retalho e Ouro. Diversificado: acompanha o mercado."},
+ {id:"BNK",name:"Banco Cromado",ico:"🏦",cat:"Banca",base:120,v:1.2,beta:0.8,kap:0.00003,g:0.05,pjD:0.1,js:0.015,dn:0.6,y:0.002,liq:250000,risk:"Baixo",d:"Banco sólido que paga dividendos. Menos emoção, mais estabilidade."},
+ {id:"GLD",name:"Ouro Digital",ico:"🥇",cat:"Refúgio",base:200,v:1,beta:-0.3,kap:0.00003,g:0.03,pjD:0.05,js:0.01,dn:0.4,y:0,liq:250000,risk:"Baixo",d:"Ativo refúgio: tende a subir quando o mercado cai e vice-versa. Não paga dividendos."},
+ {id:"RET",name:"Retail Mix",ico:"🛒",cat:"Consumo",base:40,v:1.8,beta:0.9,kap:0.00004,g:0.05,pjD:0.12,js:0.02,dn:0.55,y:0.001,liq:120000,risk:"Médio",d:"Cadeia de retalho. Sensível ao ciclo económico e paga um pequeno dividendo."},
+ {id:"ENR",name:"Energia Verde",ico:"🌱",cat:"Energia",base:65,v:2.5,beta:1.0,kap:0.00004,g:0.06,pjD:0.2,js:0.02,dn:0.5,y:0.0015,liq:120000,risk:"Médio",d:"Renováveis em crescimento, com notícias regulatórias que mexem no preço."},
+ {id:"TEC",name:"TechCromos",ico:"💻",cat:"Tecnologia",base:90,v:3.3,beta:1.5,kap:0.00005,g:0.1,pjD:0.5,js:0.03,dn:0.5,y:0,liq:100000,risk:"Alto",d:"Empresa de crescimento. Amplifica o mercado e salta com resultados trimestrais."},
+ {id:"CRY",name:"CromoCoin",ico:"₿",cat:"Cripto",base:30,v:6.5,beta:1.2,kap:0.00006,g:0.15,pjD:1.2,js:0.04,dn:0.5,y:0,liq:60000,risk:"Extremo",d:"Ativo especulativo: pode valer o dobro ou metade em poucos dias."},
+ {id:"PEN",name:"Penny Cromos",ico:"🎲",cat:"Especulativa",base:12,v:5,beta:1,kap:0.00008,g:-0.05,pjD:0.6,js:0.08,dn:0.62,y:0,liq:30000,risk:"Extremo",d:"Pequena empresa muito arriscada: grandes saltos e risco real de colapso."}
+];
+var INV_ETF=[["BNK",0.25],["TEC",0.25],["ENR",0.2],["RET",0.2],["GLD",0.1]];
+INV_STOCKS.forEach(function(s){s.sig=(s.v||0)/100/Math.sqrt(288);s.pj=(s.pjD||0)/288;s.mu=(s.g||0)/105120;s.k=s.base/s.liq;});
+var INV_RANGES=[{n:96,l:"8 h"},{n:288,l:"24 h"},{n:864,l:"3 dias"},{n:2016,l:"7 dias"}],invRange=288,invSel="CUQ";
+var INV={deposits:{},stocks:{},divTotal:0,realized:0},invBusy=false,invTerm="d3",invAmtVal="",invQtyVal="1",invSellVal="",invLastSlot=0,invCond=true;
 var invSharePlayers={};
 
 function invFmt(n){return Number(n||0).toLocaleString("pt-PT");}
+function invPf(p){return p<20?p.toFixed(2).replace(".",","):(p<200?p.toFixed(1).replace(".",","):Math.round(p).toLocaleString("pt-PT"));}
+function invById(id){for(var i=0;i<INV_STOCKS.length;i++)if(INV_STOCKS[i].id===id)return INV_STOCKS[i];return null;}
 function invHash(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;return(h>>>0)/4294967296;}
-/* Ruído suave em várias escalas: dá ciclos curtos e longos como num gráfico real */
 function invNoise(id,scale,slot){
   var k=Math.floor(slot/scale),f=slot/scale-k,u=f*f*(3-2*f);
   var a=invHash(id+":n"+scale+":"+k)*2-1,b=invHash(id+":n"+scale+":"+(k+1))*2-1;
   return a+(b-a)*u;
 }
-/* Choques raros: subidas fortes (pump) e quedas bruscas (crash) que vão recuperando aos poucos.
-   Cada bloco de 2 h pode ter um evento; o efeito decai com o tempo. */
-function invEvents(id,slot){
-  var tot=0,B=24,j,b,dt,h,r,m;
-  for(j=0;j<12;j++){
-    b=Math.floor(slot/B)-j;dt=slot-b*B;if(dt<0)continue;
-    h=invHash(id+":ev"+b);r=invHash(id+":em"+b);
-    if(h<0.02)m=-(r<0.25?2.4+r*4:0.7+r*1.2);      /* queda: 25% são colapsos quase a zero */
-    else if(h<0.055)m=0.4+r*0.7;                    /* disparo */
-    else continue;
-    tot+=m*Math.exp(-dt/54);
-  }
-  return tot;
+function invGauss(key){return(invHash(key+"a")+invHash(key+"b")+invHash(key+"c")-1.5)*2;}
+
+/* ---- Motor de preços ---- */
+var INV_EPOCH=Math.floor(Date.UTC(2026,11,1)/INV_SLOT),INV_SER={},INV_NEWS=[];
+function invMret(i){
+  var blk=Math.floor(i/864),r=invHash("reg"+blk),drift=r<0.28?-0.00005:(r>0.68?0.00005:0);
+  var ret=drift+0.0005*invGauss("M"+i)*Math.max(0.5,1+0.7*invNoise("MV",144,i));
+  if(invHash("mj"+i)<0.0002){ret+=(invHash("mjd"+i)<0.7?-1:1)*(0.02+0.04*invHash("mjs"+i));}
+  return ret;
 }
-/* ---- Procura: o preço sobe com as ações em circulação e cai quando alguém vende ----
-   /invmarket/CUQ = {p: ações em circulação (desde que a procura foi ativada), hist:{s<slot>: p no fim desse bloco}} */
-var INV_K=0.008,INV_MULT_MAX=3,INV_MKT_PATH="/invmarket/CUQ",INV_MKT={p:0,hist:{}};
-function invMult(p){return Math.min(INV_MULT_MAX,Math.exp(INV_K*Math.max(0,p)));}
-/* Os blocos do histórico ficam ordenados uma vez por cada versão do histórico, em vez de serem percorridos a cada preço. */
-var invPresHist=null,invPresSlots=[];
-function invPressure(slot){
-  var h=INV_MKT.hist||{},a,lo=0,hi,mid,best=-1;
-  if(h!==invPresHist){invPresHist=h;invPresSlots=Object.keys(h).map(function(k){return Number(k.slice(1));}).filter(function(n){return n===n;}).sort(function(x,y){return x-y;});}
-  a=invPresSlots;hi=a.length-1;
+function invMood(slot){
+  var r=invHash("reg"+Math.floor((slot-INV_EPOCH)/864));
+  return r<0.28?{t:"bear",l:"🐻 Mercado em baixa"}:(r>0.68?{t:"bull",l:"🐂 Mercado em alta"}:{t:"side",l:"😐 Mercado lateral"});
+}
+function invExtend(st,upTo){
+  var A=INV_SER[st.id]||(INV_SER[st.id]=[0]),i=A.length,L=A[i-1];
+  for(;i<=upTo;i++){
+    var vm=Math.max(0.45,1+0.8*invNoise(st.id+"v",144,i));
+    var r=st.beta*invMret(i)+st.sig*vm*invGauss(st.id+i)-st.kap*L;
+    if(invHash(st.id+"j"+i)<st.pj){
+      var jm=st.js*(0.5+invHash(st.id+"m"+i)*1.5),dn=invHash(st.id+"d"+i)<st.dn?-1:1;
+      r+=dn*jm;if(jm>=Math.max(0.02,st.js*1.2))INV_NEWS.push({s:INV_EPOCH+i,id:st.id,x:dn*jm});
+    }
+    L+=r;if(L>1.8)L=1.8;if(L<-1.8)L=-1.8;A.push(L);
+  }
+}
+/* Preço "justo" do ativo no bloco (sem o efeito da procura dos jogadores). */
+function invBasePrice(st,slot){
+  if(st.etf){var t=0;INV_ETF.forEach(function(w){var c=invById(w[0]);t+=w[1]*invBasePrice(c,slot)/c.base;});return Math.max(1,st.base*t);}
+  var i=Math.max(0,slot-INV_EPOCH);invExtend(st,i);
+  return Math.max(1,st.base*Math.exp(st.mu*i+INV_SER[st.id][i]));
+}
+/* ---- Procura dos jogadores (impacto pequeno e proporcional à liquidez do ativo) ---- */
+var INV_MKTS={};
+function invMkt(st){return INV_MKTS[st.id]||(INV_MKTS[st.id]={p:0,hist:{}});}
+function invMktPath(st){return "/invmarket/"+st.id;}
+function invMult(st,p){return Math.min(1.5,Math.exp(st.k*Math.max(0,p)));}
+function invPressure(st,slot){
+  var m=invMkt(st),h=m.hist||{},a,lo=0,hi,mid,best=-1;
+  if(m._h!==h){m._h=h;m._s=Object.keys(h).map(function(k){return Number(k.slice(1));}).filter(function(n){return n===n;}).sort(function(x,y){return x-y;});}
+  a=m._s;hi=a.length-1;
   while(lo<=hi){mid=(lo+hi)>>1;if(a[mid]<=slot){best=a[mid];lo=mid+1;}else hi=mid-1;}
   return best<0?0:(Number(h["s"+best])||0);
 }
 function invMktApply(c,slot,delta){
   c=(c&&typeof c==="object")?c:{};
-  var p=Math.max(0,Number(c.p)||0),np=Math.max(0,p+delta),old=(c.hist&&typeof c.hist==="object")?c.hist:{},hist={},cut=slot-900,keep=-1;
+  var p=Math.max(0,Number(c.p)||0),np=Math.max(0,p+delta),old=(c.hist&&typeof c.hist==="object")?c.hist:{},hist={},cut=slot-2100,keep=-1;
   Object.keys(old).forEach(function(k){var n=Number(k.slice(1));if(n>=cut)hist[k]=old[k];else if(n>keep)keep=n;});
   if(keep>=0)hist["s"+keep]=old["s"+keep];
   hist["s"+slot]=np;
   return{p:np,hist:hist};
 }
-/* Preço médio de uma compra/venda: média entre o preço antes e depois (slippage). Assim comprar e vender logo a seguir não dá lucro. */
-function invAvgMult(p0,p1){return (invMult(p0)+invMult(p1))/2;}
-function invQuoteBuy(st,slot,qty){var p=INV_MKT.p||0;return Math.ceil(qty*invBasePrice(st,slot)*invAvgMult(p,p+qty));}
-function invQuoteSell(st,slot,shares){var p=INV_MKT.p||0,np=Math.max(0,p-shares);return Math.floor(shares*invBasePrice(st,slot)*invAvgMult(np,p)*(1-INV_FEE));}
-/* O preço base só depende da ação e do bloco de 15 min, por isso fica em cache (limpa-se ao passar de 2000 entradas). */
-var invBaseCache={},invBaseCacheN=0;
-function invBasePrice(st,slot){
-  var k=st.id+":"+slot,v=invBaseCache[k];if(v!==undefined)return v;
-  var x=invNoise(st.id,3,slot)*0.03+invNoise(st.id,12,slot)*0.07+invNoise(st.id,48,slot)*0.13+invNoise(st.id,192,slot)*0.2+invNoise(st.id,768,slot)*0.28;
-  v=Math.max(1,st.base*Math.exp(x+invEvents(st.id,slot)));
-  if(++invBaseCacheN>2000){invBaseCache={};invBaseCacheN=1;}
-  return invBaseCache[k]=v;
-}
-function invPrice(st,slot){return Math.max(1,Math.round(invBasePrice(st,slot)*invMult(invPressure(slot))));}
-function invStats(st,slot,n){var lo=1e9,hi=0,i,p;for(i=0;i<n;i++){p=invPrice(st,slot-i);if(p<lo)lo=p;if(p>hi)hi=p;}return{lo:lo,hi:hi,ago:invPrice(st,slot-n)};}
+function invAvgMult(st,p0,p1){return(invMult(st,p0)+invMult(st,p1))/2;}
+function invPriceF(st,slot){return Math.max(1,invBasePrice(st,slot)*invMult(st,invPressure(st,slot)));}
+function invPrice(st,slot){return Math.max(1,Math.round(invPriceF(st,slot)));}
+function invQuoteBuy(st,slot,qty){var p=invMkt(st).p||0;return Math.ceil(qty*invBasePrice(st,slot)*invAvgMult(st,p,p+qty)*(1+INV_FEE));}
+function invQuoteSell(st,slot,shares){var p=invMkt(st).p||0,np=Math.max(0,p-shares);return Math.floor(shares*invBasePrice(st,slot)*invAvgMult(st,np,p)*(1-INV_FEE));}
+function invStats(st,slot,n){var lo=1e9,hi=0,i,p;for(i=0;i<=n;i+=2){p=invPriceF(st,slot-i);if(p<lo)lo=p;if(p>hi)hi=p;}return{lo:lo,hi:hi,ago:invPriceF(st,slot-n)};}
 function invSlotNow(){return Math.floor(nowMs()/INV_SLOT);}
-function invActive(){
-  var n=Object.keys(INV.deposits||{}).length;
-  Object.keys(INV.stocks||{}).forEach(function(k){if(INV.stocks[k]&&INV.stocks[k].shares>0)n++;});
-  return n;
+function invActive(){return Object.keys(INV.deposits||{}).length;}
+function invBase(){return "/players/"+ME.slug+"/invest";}
+function invNewsList(slot){
+  var out=[],from=slot-576,i,nm={};
+  INV_STOCKS.forEach(function(s){nm[s.id]=s;});
+  INV_NEWS.forEach(function(n){if(n.s>=from&&n.s<=slot){var s=nm[n.id],p=Math.round(Math.abs(n.x)*100),u=invHash("nt"+n.s+n.id)<0.5;
+    out.push({s:n.s,up:n.x>0,t:n.x>0?(u?s.name+" dispara "+p+"% após resultados acima do esperado":s.name+" sobe "+p+"% com anúncio de nova parceria"):(u?s.name+" cai "+p+"% após alerta sobre lucros":s.name+" afunda "+p+"% com rumores de problemas"),ico:s.ico});}});
+  for(i=from;i<=slot;i++){var h=invHash("mj"+(i-INV_EPOCH));if(h<0.0002){var dn=invHash("mjd"+(i-INV_EPOCH))<0.7;out.push({s:i,up:!dn,t:dn?"Onda de vendas: o mercado cai em bloco":"Rali generalizado: o mercado sobe em bloco",ico:dn?"📉":"📈"});}}
+  return out.sort(function(a,b){return b.s-a.s;}).slice(0,6);
 }
-function invBase(){return"/players/"+ME.slug+"/invest";}
 
 /* Transação: lê (com ETag), aplica fn(valorAtual) e escreve só se ninguém mexeu entretanto. fn devolve undefined para abortar. */
 async function invTx(path,fn){
@@ -10360,18 +10801,38 @@ async function invCoins(delta){
   if(res.ok){S.coins=res.value;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}updateWho();}
   return res.ok;
 }
+async function invLoadMkts(){
+  await Promise.all(INV_STOCKS.map(function(st){
+    return api("GET",invMktPath(st)).then(function(m){INV_MKTS[st.id]=(m&&typeof m==="object")?{p:Math.max(0,Number(m.p)||0),hist:(m.hist&&typeof m.hist==="object")?m.hist:{}}:{p:0,hist:{}};}).catch(function(){});
+  }));
+}
+async function invAdd(path,delta){try{await invTx(path,function(c){return Math.max(0,Math.floor(Number(c)||0))+delta;});}catch(e){}}
 async function invLoad(){
   var d=await api("GET",invBase());
   d=(d&&typeof d==="object")?d:{};
-  INV={deposits:(d.deposits&&typeof d.deposits==="object")?d.deposits:{},stocks:(d.stocks&&typeof d.stocks==="object")?d.stocks:{}};
+  INV={deposits:(d.deposits&&typeof d.deposits==="object")?d.deposits:{},stocks:(d.stocks&&typeof d.stocks==="object")?d.stocks:{},divTotal:Number(d.divTotal)||0,realized:Number(d.realized)||0};
   try{invSharePlayers=safeObj(await api("GET","/players"));}catch(e){invSharePlayers=invSharePlayers||{};}
-  try{
-    var m=await api("GET",INV_MKT_PATH);
-    INV_MKT=(m&&typeof m==="object")?{p:Math.max(0,Number(m.p)||0),hist:(m.hist&&typeof m.hist==="object")?m.hist:{}}:{p:0,hist:{}};
-    /* Migra os índices antigos (blocos de 15 min) para os novos (5 min), sem perder a procura acumulada. */
-    var oldSlots=Object.keys(INV_MKT.hist),maxOld=oldSlots.reduce(function(mx,k){return Math.max(mx,Number(k.slice(1))||0);},0),curSlot=invSlotNow();
-    if(maxOld>0&&maxOld<curSlot*0.55){var migrated={};oldSlots.forEach(function(k){var n=Number(k.slice(1));if(Number.isFinite(n))migrated["s"+(n*3)]=INV_MKT.hist[k];});INV_MKT.hist=migrated;await api("PUT",INV_MKT_PATH,INV_MKT);}
-  }catch(e){console.error("Erro ao carregar a procura da bolsa:",e);}
+  try{await invLoadMkts();}catch(e){console.error("Erro ao carregar a bolsa:",e);}
+}
+/* Dividendos: acumulam por tempo e são pagos quando abres a bolsa (no máximo 14 dias de uma vez). */
+async function invDividends(){
+  var total=0,now=Math.floor(nowMs()),slot=invSlotNow();
+  for(var i=0;i<INV_STOCKS.length;i++){
+    var st=INV_STOCKS[i],pos=INV.stocks[st.id];if(!st.y||!pos||!(pos.shares>0))continue;
+    var due=0;
+    try{
+      var r=await invTx(invBase()+"/stocks/"+st.id,function(c){
+        due=0;if(!c||!(c.shares>0))return undefined;
+        var last=Number(c.lastDiv)||0;
+        if(!last)return Object.assign({},c,{lastDiv:now});
+        if(now-last<INV_DIV_MIN)return undefined;
+        due=Math.floor(c.shares*invBasePrice(st,slot)*st.y*Math.min(now-last,14*864e5)/864e5);
+        return Object.assign({},c,{lastDiv:now});
+      });
+      if(r.ok){INV.stocks[st.id]=r.value;if(due>0&&await invCoins(due)){total+=due;await invAdd(invBase()+"/divTotal",due);INV.divTotal+=due;}}
+    }catch(e){}
+  }
+  if(total>0)toast("💵 Recebeste "+invFmt(total)+" 🪙 em dividendos.");
 }
 async function loadInvest(){
   var box=$("vInvest");if(!box||!ME)return;
@@ -10379,26 +10840,26 @@ async function loadInvest(){
   try{await syncTime();}catch(e){}
   try{await invLoad();}catch(e){box.innerHTML='<h2 class="vt">💹 Investimentos</h2><p class="sub">Sem ligação aos investimentos. Tenta outra vez dentro de momentos.</p>';return;}
   renderInvest();
+  try{await invDividends();renderInvest();}catch(e){}
 }
 
-/* ---- Depósitos ---- */
+/* ---- Depósitos a prazo (juros baixos e fixos; levantar antes custa 1%) ---- */
+function invTermLbl(d){var h=Math.round((d.end-d.start)/HOUR_MS);return h>=48?Math.round(h/24)+" dias":(h>=24?"1 dia":h+" h");}
 async function invDeposit(){
   if(invBusy||!ME||SUSPENDED)return;
   var amt=Math.floor(Number(invAmtVal)),term=INV_TERMS.filter(function(t){return t.id===invTerm;})[0];
   if(!term||!(amt>=INV_MIN)){toast("Mínimo de "+INV_MIN+" moedas por depósito.");return;}
-  if(amt>INV_CAP){toast("O máximo por investimento é "+INV_CAP+" moedas.");return;}
+  if(amt>INV_CAP){toast("O máximo por depósito é "+INV_CAP+" moedas.");return;}
   invBusy=true;renderInvest();
   try{
     await syncTime().catch(function(){});
     await invLoad();
-    if(invActive()>=INV_MAX_ACTIVE){toast("Já tens "+INV_MAX_ACTIVE+" investimentos ativos.");return;}
+    if(invActive()>=INV_MAX_DEP){toast("Já tens "+INV_MAX_DEP+" depósitos ativos.");return;}
     if(!(await invCoins(-amt))){toast("Não tens moedas suficientes!");return;}
     var start=nowMs(),id=String(Math.floor(start))+"-"+Math.random().toString(36).slice(2,7);
     var dep={amt:amt,term:term.id,pct:term.pct,start:Math.floor(start),end:Math.floor(start+term.ms)};
-    try{
-      var r=await invTx(invBase()+"/deposits/"+id,function(c){return c?undefined:dep;});
-      if(!r.ok)throw new Error("duplicado");
-    }catch(e){await invCoins(amt);throw e;}
+    try{var r=await invTx(invBase()+"/deposits/"+id,function(c){return c?undefined:dep;});if(!r.ok)throw new Error("duplicado");}
+    catch(e){await invCoins(amt);throw e;}
     INV.deposits[id]=dep;invAmtVal="";
     toast("🏦 Depositaste "+invFmt(amt)+" 🪙 durante "+term.l+".");
   }catch(e){toast("Não foi possível criar o depósito. Tenta novamente.");}
@@ -10409,131 +10870,125 @@ async function invCollect(id){
   var d=INV.deposits[id];if(!d)return;
   await syncTime().catch(function(){});
   var ready=nowMs()>=d.end;
-  if(!ready&&!confirm("Se levantares agora recebes só as "+invFmt(d.amt)+" moedas que depositaste, sem juros. Continuar?"))return;
+  if(!ready&&!confirm("Se levantares agora perdes os juros e pagas uma penalização de "+Math.round(INV_PEN*100)+"% ("+invFmt(Math.floor(d.amt*INV_PEN))+" 🪙). Continuar?"))return;
   invBusy=true;renderInvest();
   try{
     var payout=0;
     var r=await invTx(invBase()+"/deposits/"+id,function(c){
       if(!c)return undefined;
-      payout=nowMs()>=c.end?c.amt+Math.floor(c.amt*c.pct/100):c.amt;
+      payout=nowMs()>=c.end?c.amt+Math.floor(c.amt*c.pct/100):c.amt-Math.floor(c.amt*INV_PEN);
       return null;
     });
     if(!r.ok){toast("Este depósito já tinha sido levantado.");await invLoad();return;}
     var dep=r.old;
-    try{
-      if(!(await invCoins(payout)))throw new Error("coins");
-    }catch(e){
-      await invTx(invBase()+"/deposits/"+id,function(c){return c?undefined:dep;}).catch(function(){});
-      throw e;
-    }
+    try{if(!(await invCoins(payout)))throw new Error("coins");}
+    catch(e){await invTx(invBase()+"/deposits/"+id,function(c){return c?undefined:dep;}).catch(function(){});throw e;}
     delete INV.deposits[id];
-    toast(payout>dep.amt?"💰 Recolheste "+invFmt(payout)+" 🪙 (+"+invFmt(payout-dep.amt)+" de juros)!":"↩️ Recebeste de volta "+invFmt(payout)+" 🪙.");
-    if(payout>=400&&typeof triggerBigWin==="function")triggerBigWin(payout,"Investimentos");
+    toast(payout>dep.amt?"💰 Recolheste "+invFmt(payout)+" 🪙 (+"+invFmt(payout-dep.amt)+" de juros)!":"↩️ Recebeste "+invFmt(payout)+" 🪙 (levantamento antecipado).");
   }catch(e){toast("Não foi possível levantar o depósito. Tenta novamente.");try{await invLoad();}catch(x){}}
   finally{invBusy=false;renderInvest();}
 }
 
-/* ---- Ações ---- */
+/* ---- Compra e venda de ações (venda parcial permitida) ---- */
 async function invBuy(stId){
   if(invBusy||!ME||SUSPENDED)return;
-  var st=INV_STOCKS.filter(function(s){return s.id===stId;})[0];if(!st)return;
+  var st=invById(stId);if(!st)return;
   var qty=Math.floor(Number(invQtyVal));
   if(!(qty>=1)){toast("Indica quantas ações queres comprar.");return;}
   invBusy=true;renderInvest();
   try{
     await syncTime().catch(function(){});
     await invLoad();
-    var slotNow=invSlotNow(),price=invPrice(st,slotNow),cost=invQuoteBuy(st,slotNow,qty),pos=INV.stocks[stId]||{shares:0,cost:0};
-    if(!(pos.shares>0)&&invActive()>=INV_MAX_ACTIVE){toast("Já tens "+INV_MAX_ACTIVE+" investimentos ativos.");return;}
-    if((Number(pos.cost)||0)+cost>INV_CAP){toast("O máximo investido por ação é "+INV_CAP+" moedas.");return;}
+    var slotNow=invSlotNow(),cost=invQuoteBuy(st,slotNow,qty),pos=INV.stocks[stId]||{shares:0,cost:0};
+    if((Number(pos.cost)||0)+cost>INV_CAP){toast("O máximo investido por ativo é "+invFmt(INV_CAP)+" moedas.");return;}
     if((S.coins||0)<cost){toast("Não tens moedas suficientes!");return;}
-    /* A procura sobe aqui (e o custo é recalculado sobre o estado real da bolsa). */
     var mktOk=false;
     try{
-      var mr=await invTx(INV_MKT_PATH,function(c){
+      var mr=await invTx(invMktPath(st),function(c){
         var p0=Math.max(0,Number(c&&c.p)||0);
-        cost=Math.ceil(qty*invBasePrice(st,slotNow)*invAvgMult(p0,p0+qty));
+        cost=Math.ceil(qty*invBasePrice(st,slotNow)*invAvgMult(st,p0,p0+qty)*(1+INV_FEE));
         return invMktApply(c,slotNow,qty);
       });
-      if(mr.ok){mktOk=true;INV_MKT=mr.value;}
-    }catch(e){console.error("Erro ao atualizar a procura:",e);cost=Math.ceil(qty*invBasePrice(st,slotNow)*invMult(INV_MKT.p||0));}
-    async function undoMkt(){if(!mktOk)return;try{var u=await invTx(INV_MKT_PATH,function(c){return invMktApply(c,slotNow,-qty);});if(u.ok)INV_MKT=u.value;}catch(e){}}
-    if((Number(pos.cost)||0)+cost>INV_CAP){await undoMkt();toast("O preço subiu entretanto e passava o máximo de "+INV_CAP+" moedas. Tenta com menos ações.");return;}
+      if(mr.ok){mktOk=true;INV_MKTS[stId]=mr.value;}
+    }catch(e){console.error("Erro ao atualizar a procura:",e);}
+    async function undoMkt(){if(!mktOk)return;try{var u=await invTx(invMktPath(st),function(c){return invMktApply(c,slotNow,-qty);});if(u.ok)INV_MKTS[stId]=u.value;}catch(e){}}
+    if((Number(pos.cost)||0)+cost>INV_CAP){await undoMkt();toast("O preço subiu entretanto e passava o máximo de "+invFmt(INV_CAP)+" moedas.");return;}
     if(!(await invCoins(-cost))){await undoMkt();toast("Não tens moedas suficientes!");return;}
     var added=false;
     try{
       var r=await invTx(invBase()+"/stocks/"+stId,function(c){
         c=c||{shares:0,cost:0};
         if((Number(c.cost)||0)+cost>INV_CAP)return undefined;
-        return{shares:(Number(c.shares)||0)+qty,cost:(Number(c.cost)||0)+cost};
+        return{shares:(Number(c.shares)||0)+qty,cost:(Number(c.cost)||0)+cost,lastDiv:Number(c.lastDiv)||Math.floor(nowMs())};
       });
-      added=r.ok;
-      if(r.ok)INV.stocks[stId]=r.value;
+      added=r.ok;if(r.ok)INV.stocks[stId]=r.value;
     }catch(e){}
     if(!added){await invCoins(cost);await undoMkt();toast("Não foi possível comprar. Foste reembolsado.");return;}
-    toast("📈 Compraste "+qty+" × "+st.id+" por "+invFmt(cost)+" 🪙 (≈"+Math.ceil(cost/qty)+" cada).");
+    toast("📈 Compraste "+qty+" × "+st.id+" por "+invFmt(cost)+" 🪙 (≈"+invPf(cost/qty)+" cada, com comissão).");
   }catch(e){toast("Não foi possível comprar. Tenta novamente.");try{await invLoad();}catch(x){}}
   finally{invBusy=false;renderInvest();}
 }
 async function invSell(stId){
   if(invBusy||!ME||SUSPENDED)return;
-  var st=INV_STOCKS.filter(function(s){return s.id===stId;})[0];if(!st)return;
+  var st=invById(stId);if(!st)return;
+  var pos0=INV.stocks[stId],qty=Math.floor(Number(invSellVal));
+  if(!pos0||!(pos0.shares>0)){toast("Não tens ações para vender.");return;}
+  if(!(qty>=1)||qty>pos0.shares){toast("Indica quantas ações queres vender (máx. "+pos0.shares+").");return;}
   invBusy=true;renderInvest();
   try{
     await syncTime().catch(function(){});
-    var slotNow=invSlotNow(),proceeds=0,before=INV_MKT.p||0;
+    var slotNow=invSlotNow(),proceeds=0,soldCost=0;
     var r=await invTx(invBase()+"/stocks/"+stId,function(c){
-      if(!c||!(c.shares>0))return undefined;
-      return null;
+      if(!c||!(c.shares>=qty))return undefined;
+      var rem=c.shares-qty;soldCost=rem>0?Math.round((Number(c.cost)||0)*qty/c.shares):(Number(c.cost)||0);
+      if(rem<=0)return null;
+      return Object.assign({},c,{shares:rem,cost:Math.max(0,(Number(c.cost)||0)-soldCost)});
     });
-    if(!r.ok){toast("Não tens ações para vender.");await invLoad();return;}
+    if(!r.ok){toast("Não tens ações suficientes para vender.");await invLoad();return;}
     var pos=r.old,mktOk=false;
-    /* A procura desce aqui: vender muitas ações de uma vez derruba o preço para toda a gente. */
     try{
-      var mr=await invTx(INV_MKT_PATH,function(c){
-        var p0=Math.max(0,Number(c&&c.p)||0),np=Math.max(0,p0-pos.shares);
-        proceeds=Math.floor(pos.shares*invBasePrice(st,slotNow)*invAvgMult(np,p0)*(1-INV_FEE));
-        return invMktApply(c,slotNow,-pos.shares);
+      var mr=await invTx(invMktPath(st),function(c){
+        var p0=Math.max(0,Number(c&&c.p)||0),np=Math.max(0,p0-qty);
+        proceeds=Math.floor(qty*invBasePrice(st,slotNow)*invAvgMult(st,np,p0)*(1-INV_FEE));
+        return invMktApply(c,slotNow,-qty);
       });
-      if(mr.ok){mktOk=true;INV_MKT=mr.value;}
-    }catch(e){console.error("Erro ao atualizar a procura:",e);proceeds=Math.floor(pos.shares*invBasePrice(st,slotNow)*invMult(before)*(1-INV_FEE));}
-    try{
-      if(!(await invCoins(proceeds)))throw new Error("coins");
-    }catch(e){
-      await invTx(invBase()+"/stocks/"+stId,function(c){return c?undefined:pos;}).catch(function(){});
-      if(mktOk)await invTx(INV_MKT_PATH,function(c){return invMktApply(c,slotNow,pos.shares);}).then(function(u){if(u.ok)INV_MKT=u.value;}).catch(function(){});
+      if(mr.ok){mktOk=true;INV_MKTS[stId]=mr.value;}
+    }catch(e){console.error("Erro ao atualizar a procura:",e);proceeds=Math.floor(qty*invBasePrice(st,slotNow)*(1-INV_FEE));}
+    try{if(!(await invCoins(proceeds)))throw new Error("coins");}
+    catch(e){
+      await invTx(invBase()+"/stocks/"+stId,function(c){return c&&c.shares>0?Object.assign({},c,{shares:c.shares+qty,cost:(Number(c.cost)||0)+soldCost}):pos;}).catch(function(){});
+      if(mktOk)await invTx(invMktPath(st),function(c){return invMktApply(c,slotNow,qty);}).then(function(u){if(u.ok)INV_MKTS[stId]=u.value;}).catch(function(){});
       throw e;
     }
-    delete INV.stocks[stId];
-    var diff=proceeds-pos.cost;
-    toast("💹 Vendeste "+pos.shares+" × "+st.id+" por "+invFmt(proceeds)+" 🪙 ("+(diff>=0?"+":"")+invFmt(diff)+" 🪙).");
+    var diff=proceeds-soldCost;
+    if(diff>0){INV.realized+=diff;await invAdd(invBase()+"/realized",diff);}
+    await invLoad();invSellVal="";
+    toast("💹 Vendeste "+qty+" × "+st.id+" por "+invFmt(proceeds)+" 🪙 ("+(diff>=0?"+":"")+invFmt(diff)+" 🪙).");
     if(proceeds>=400&&typeof triggerBigWin==="function"&&diff>0)triggerBigWin(proceeds,"Bolsa");
   }catch(e){toast("Não foi possível vender. Tenta novamente.");try{await invLoad();}catch(x){}}
   finally{invBusy=false;renderInvest();}
 }
 
 /* ---- Interface ---- */
-function invBadge(st,slot){
-  var e=invEvents(st.id,slot);
-  if(e<=-1.2)return '<em class="inv-badge bad">💥 Colapso</em>';
-  if(e<=-0.5)return '<em class="inv-badge bad">🩸 Em queda</em>';
-  if(e>=0.6)return '<em class="inv-badge good">🚀 Disparou</em>';
-  if(e>=0.3)return '<em class="inv-badge good">🔥 Em alta</em>';
-  return '';
+function invSpark(st,slot){
+  var n=48,pts=[],i;for(i=n;i>=0;i--)pts.push(invPriceF(st,slot-i*6));
+  var mn=Math.min.apply(null,pts),mx=Math.max.apply(null,pts),rg=(mx-mn)||1,up=pts[n]>=pts[0],d=pts.map(function(p,k){return (k*(84/n)+1).toFixed(1)+","+(28-((p-mn)/rg)*26).toFixed(1);}).join(" ");
+  return '<svg class="inv-spark '+(up?"u":"d")+'" viewBox="0 0 86 30" preserveAspectRatio="none"><polyline points="'+d+'" fill="none" stroke="'+(up?"#16a34a":"#dc2626")+'" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 }
-function invChart(st,slot){
-  var N=invRange,W=320,H=110,pts=[],i;
-  for(i=N-1;i>=0;i--)pts.push(invPrice(st,slot-i));
-  var mn=Math.min.apply(null,pts),mx=Math.max.apply(null,pts),pad=Math.max(2,(mx-mn)*.15);mn-=pad;mx+=pad;
-  function X(k){return 4+(k/(N-1))*(W-8);}
+function invChart(st,slot,avg){
+  var N=invRange,W=320,H=120,pts=[],step=Math.max(1,Math.ceil(N/240)),i;
+  for(i=N;i>0;i-=step)pts.push(invPriceF(st,slot-i));
+  pts.push(invPriceF(st,slot));
+  var M=pts.length,mn=Math.min.apply(null,pts),mx=Math.max.apply(null,pts),pad=Math.max(mx*0.01,(mx-mn)*.15);mn-=pad;mx+=pad;
+  function X(k){return 4+(k/(M-1))*(W-8);}
   function Y(p){return H-6-((p-mn)/(mx-mn))*(H-12);}
-  var d="M"+X(0).toFixed(1)+","+Y(pts[0]).toFixed(1);
-  for(i=1;i<N;i++)d+=" L"+X(i).toFixed(1)+","+Y(pts[i-1]).toFixed(1)+" L"+X(i).toFixed(1)+","+Y(pts[i]).toFixed(1);
-  var area=d+" L"+X(N-1).toFixed(1)+","+(H-2)+" L"+X(0).toFixed(1)+","+(H-2)+" Z";
-  return '<svg class="inv-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Preço de '+st.id+' no período selecionado" preserveAspectRatio="none">'+
-    '<path d="'+area+'" fill="var(--acc2)" opacity=".15"/><path d="'+d+'" fill="none" stroke="var(--acc2)" stroke-width="'+(N>100?1.5:2)+'" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'+
-    '<circle cx="'+X(N-1).toFixed(1)+'" cy="'+Y(pts[N-1]).toFixed(1)+'" r="3.5" fill="var(--acc)"/></svg>'+
-    '<div class="inv-axis"><span>−'+INV_RANGES.filter(function(r){return r.n===N;})[0].l+'</span><span>mín '+Math.min.apply(null,pts)+' · máx '+Math.max.apply(null,pts)+'</span><span>agora</span></div>';
+  var d="M"+X(0).toFixed(1)+","+Y(pts[0]).toFixed(1),k;
+  for(k=1;k<M;k++)d+=" L"+X(k).toFixed(1)+","+Y(pts[k]).toFixed(1);
+  var area=d+" L"+X(M-1).toFixed(1)+","+(H-2)+" L"+X(0).toFixed(1)+","+(H-2)+" Z";
+  var al=(avg&&avg>mn&&avg<mx)?'<line x1="4" x2="'+(W-4)+'" y1="'+Y(avg).toFixed(1)+'" y2="'+Y(avg).toFixed(1)+'" stroke="#f59e0b" stroke-dasharray="4 3" stroke-width="1" vector-effect="non-scaling-stroke"/>':'';
+  var trend=pts[M-1]>=pts[0]?"u":"d";
+  return '<div class="inv-chartwrap"><svg class="inv-chart '+trend+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Preço de '+st.id+'" preserveAspectRatio="none"><defs><linearGradient id="invG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".26"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="'+area+'" fill="url(#invG)"/>'+al+'<path d="'+d+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><i class="inv-dot" style="left:'+(X(M-1)/W*100).toFixed(2)+'%;top:'+(Y(pts[M-1])/H*100).toFixed(2)+'%"></i></div>'+
+    '<div class="inv-axis"><span>−'+INV_RANGES.filter(function(r){return r.n===N;})[0].l+'</span><span>mín '+invPf(Math.min.apply(null,pts))+' · máx '+invPf(Math.max.apply(null,pts))+(al?' · <b class="inv-avgl">- - compra</b>':'')+'</span><span>agora</span></div>';
 }
 function invShareholdersHtml(st){
   var rows=[];
@@ -10542,11 +10997,11 @@ function invShareholdersHtml(st){
     if(shares>0)rows.push({slug:slug,name:player.name||slug,shares:shares});
   });
   rows.sort(function(a,b){return b.shares-a.shares||String(a.name).localeCompare(String(b.name),"pt");});
-  var total=rows.reduce(function(n,r){return n+r.shares;},0),html='<div class="inv-holders" id="invShareholders-'+esc(st.id)+'"><h4 style="margin:14px 0 8px">👥 Quem tem ações</h4>';
+  var total=rows.reduce(function(n,r){return n+r.shares;},0),html='<div class="inv-holders" id="invShareholders-'+esc(st.id)+'"><h4>Quem tem ações</h4>';
   if(!rows.length)return html+'<p class="sub">Ainda ninguém tem ações desta empresa.</p></div>';
-  html+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:8px;border-bottom:1px solid var(--line)">Jogador</th><th style="padding:8px;border-bottom:1px solid var(--line);text-align:right">Ações</th></tr></thead><tbody>';
-  rows.forEach(function(r,i){html+='<tr><td style="padding:8px;border-bottom:1px solid var(--line)">'+(i+1)+'. '+playerLabel(r.slug,r.name)+'</td><td style="padding:8px;border-bottom:1px solid var(--line);text-align:right"><b>'+invFmt(r.shares)+'</b></td></tr>';});
-  return html+'</tbody></table></div><p class="sub" style="margin-top:8px">Total nas carteiras: <b>'+invFmt(total)+'</b> ações · '+rows.length+' '+(rows.length===1?'jogador':'jogadores')+'</p></div>';
+  html+='<div class="inv-tbl"><table><thead><tr><th>Jogador</th><th>Ações</th></tr></thead><tbody>';
+  rows.forEach(function(r,i){html+='<tr><td>'+(i+1)+'. '+playerLabel(r.slug,r.name)+'</td><td><b>'+invFmt(r.shares)+'</b></td></tr>';});
+  return html+'</tbody></table></div><p class="sub inv-tot">Total nas carteiras: <b>'+invFmt(total)+'</b> ações · '+rows.length+' '+(rows.length===1?'jogador':'jogadores')+'</p></div>';
 }
 function refreshInvShareholders(){
   if(!ME||curV!=="Invest"||document.hidden)return;
@@ -10559,67 +11014,103 @@ function renderInvest(){
   var box=$("vInvest");if(!box||!ME)return;
   var fid=document.activeElement&&document.activeElement.id,now=nowMs(),slot=Math.floor(now/INV_SLOT);
   invLastSlot=slot;
-  var coins=S.coins||0,ids=Object.keys(INV.deposits).sort(function(a,b){return INV.deposits[a].end-INV.deposits[b].end;});
-  var dis=invBusy?' disabled':'';
-  var dep=ids.reduce(function(a,id){return a+INV.deposits[id].amt;},0),sv=0,sc=0;
-  INV_STOCKS.forEach(function(st){var p=INV.stocks[st.id];if(p&&p.shares>0){sv+=invQuoteSell(st,slot,p.shares);sc+=p.cost;}});
-  var pl=sv-sc;
-  var h='<h2 class="vt">💹 Investimentos</h2><div class="inv-dash"><div class="ttl"><span>📊 A TUA CARTEIRA</span><i>● AO VIVO</i></div><div class="g"><div><small>Saldo livre</small><b>🪙 '+invFmt(coins)+'</b></div><div><small>Em depósitos</small><b>🏦 '+invFmt(dep)+'</b></div><div><small>Valor em ações</small><b>📈 '+invFmt(sv)+'</b></div><div><small>Lucro ações</small><b class="'+(pl>=0?'pos':'neg')+'">'+(pl>=0?'▲ +':'▼ ')+invFmt(pl)+'</b></div><div><small>Património total</small><b>💰 '+invFmt(coins+dep+sv)+'</b></div></div></div><p class="sub">O teu saldo: <b>🪙 '+invFmt(coins)+'</b> · Ativos: <b>'+invActive()+'/'+INV_MAX_ACTIVE+'</b><br><small>Máximo de '+INV_CAP+' 🪙 por investimento. Os juros só são pagos quando vens recolher.</small></p>';
+  var coins=S.coins||0,dis=invBusy?' disabled':'',ids=Object.keys(INV.deposits).sort(function(a,b){return INV.deposits[a].end-INV.deposits[b].end;});
+  var dep=ids.reduce(function(a,id){return a+INV.deposits[id].amt;},0),sv=0,sc=0,held=[];
+  INV_STOCKS.forEach(function(st){var p=INV.stocks[st.id];if(p&&p.shares>0){var v=invQuoteSell(st,slot,p.shares);sv+=v;sc+=p.cost;held.push({st:st,p:p,v:v});}});
+  var pl=sv-sc,plp=sc>0?pl/sc*100:0,mood=invMood(slot);
+  var tot=coins+dep+sv,seg=[["a1","Saldo livre",coins],["a2","Em depósitos",dep],["a3","Em ações",sv]];
+  var h='<h2 class="vt">Bolsa</h2><div class="inv-hero"><div class="inv-hero-top"><div class="inv-total"><span>Património total</span><b>'+invFmt(tot)+' <i class="cn">🪙</i></b></div><div class="inv-pl '+(pl>=0?'up':'down')+'"><b>'+(pl>=0?'▲ +':'▼ ')+invFmt(pl)+' 🪙 <em>('+(plp>=0?'+':'')+plp.toFixed(1)+'%)</em></b><span>lucro por realizar</span></div></div>'+
+    '<div class="inv-alloc" role="img" aria-label="Como está repartido o teu património">'+(tot>0?seg.map(function(x){return x[2]>0?'<i class="'+x[0]+'" style="flex:'+x[2]+'"></i>':'';}).join(''):'')+'</div>'+
+    '<ul class="inv-leg">'+seg.map(function(x){return '<li><i class="'+x[0]+'"></i><span>'+x[1]+'</span><b>'+invFmt(x[2])+'</b></li>';}).join('')+'<li><i class="a4"></i><span>Dividendos recebidos</span><b>'+invFmt(INV.divTotal)+'</b></li></ul></div>';
 
-  h+='<section class="send-coins-box inv-box"><h3>🏦 Depósito a prazo</h3><p class="sub">Sem risco: bloqueias moedas e recebes mais no fim. Se levantares antes do tempo, recebes só o que depositaste.</p><div class="inv-terms">';
-  INV_TERMS.forEach(function(t){h+='<button type="button" class="inv-term'+(t.id===invTerm?' on':'')+'" data-term="'+t.id+'"><b>'+t.l+'</b><span>+'+t.pct+'%</span></button>';});
-  h+='</div><div class="send-coins-row"><input id="invAmt" type="number" inputmode="numeric" min="'+INV_MIN+'" max="'+INV_CAP+'" step="1" placeholder="Quantas moedas?" aria-label="Moedas a depositar" style="width:170px" value="'+esc(invAmtVal)+'"><button type="button" id="invDepBtn"'+dis+'>Depositar</button></div><div class="inv-prev" id="invPrev"></div>';
+  /* Mercado */
+  h+='<section class="send-coins-box inv-box inv-market"><h3>Mercado <small>'+mood.l+'</small></h3><p class="sub"><small>Todos os jogadores veem o mesmo preço, atualizado de 5 em 5 minutos. Escolhe um ativo para ver o gráfico e negociar.</small></p>';
+  INV_STOCKS.forEach(function(st){
+    var pr=invPriceF(st,slot),ago=invPriceF(st,slot-288),c=(pr-ago)/ago*100,own=INV.stocks[st.id]&&INV.stocks[st.id].shares>0;
+    h+='<div class="inv-mk'+(st.id===invSel?' sel':'')+'" data-sel="'+st.id+'"><span class="ic">'+st.ico+'</span><div class="nm"><b>'+esc(st.name)+'</b>'+(own?' <small>● tens</small>':'')+'<small>'+st.id+' · '+st.cat+' · risco '+st.risk.toLowerCase()+'</small></div><div class="pr"><b>'+invPf(pr)+' 🪙</b><span class="chg '+(c>=0?'up':'down')+'">'+(c>=0?'▲ +':'▼ ')+c.toFixed(2)+'%</span></div>'+invSpark(st,slot)+'</div>';
+  });
+  h+='</section>';
+
+  /* Ativo selecionado */
+  var st=invById(invSel)||INV_STOCKS[0],price=invPriceF(st,slot),prev=invPriceF(st,slot-1),chg=(price-prev)/prev*100,pos=INV.stocks[st.id],has=pos&&pos.shares>0,mk=invMkt(st);
+  var d24=invStats(st,slot,288),c24=(price-d24.ago)/d24.ago*100,pp=mk.p||0,pct=(invMult(st,pp)-1)*100,avg=has?pos.cost/pos.shares:0;
+  h+='<section class="send-coins-box inv-box inv-asset"><h3><span class="ic">'+st.ico+'</span>'+esc(st.name)+' <small>'+st.id+'</small></h3><p class="sub"><small>'+esc(st.d)+'</small></p>'+
+    '<div class="inv-price"><b>'+invPf(price)+' <i class="cn">🪙</i></b><span class="chg '+(chg>=0?'up':'down')+'">'+(chg>=0?'▲ +':'▼ ')+chg.toFixed(2)+'%</span></div>'+
+    '<div class="inv-ranges">'+INV_RANGES.map(function(r){return '<button type="button" class="inv-range'+(r.n===invRange?' on':'')+'" data-range="'+r.n+'">'+r.l+'</button>';}).join('')+'</div>'+
+    invChart(st,slot,avg)+
+    '<div class="inv-stats"><span>24 h: <b class="'+(c24>=0?'up':'down')+'">'+(c24>=0?'+':'')+c24.toFixed(2)+'%</b></span><span>mín <b>'+invPf(d24.lo)+'</b></span><span>máx <b>'+invPf(d24.hi)+'</b></span></div>'+
+    '<p class="sub"><small>📊 Oscilação diária típica: <b>±'+(st.etf?'1,5':String(st.v).replace('.',','))+'%</b> · sensibilidade ao mercado: <b>'+(st.etf?'1,0':String(st.beta).replace('.',','))+'</b>'+(st.y?' · 💵 dividendo: <b>'+(st.y*100).toFixed(2).replace('.',',')+'%/dia</b>':'')+'<br>👥 '+invFmt(Math.round(pp))+' ações nas mãos dos jogadores · impacto da procura no preço: <b>'+(pct>0.05?'+':'')+pct.toFixed(2)+'%</b>. Comprar muito sobe o preço, vender muito baixa-o.</small></p>';
+  if(has){
+    var net=invQuoteSell(st,slot,pos.shares),diff=net-pos.cost;
+    h+='<div class="inv-pos"><b>'+invFmt(pos.shares)+' ações</b> <small>· preço médio '+invPf(avg)+' 🪙 · investido '+invFmt(pos.cost)+' 🪙</small><br><small>Vale agora (após comissão): <b>'+invFmt(net)+' 🪙</b> · resultado <span class="'+(diff>=0?'up':'down')+'">'+(diff>=0?'+':'')+invFmt(diff)+' 🪙 ('+(diff>=0?'+':'')+(pos.cost>0?diff/pos.cost*100:0).toFixed(1)+'%)</span></small></div>'+
+      '<div class="send-coins-row"><input id="invSellQty" type="number" inputmode="numeric" min="1" max="'+pos.shares+'" step="1" placeholder="Ações a vender" value="'+esc(invSellVal)+'" aria-label="Ações a vender">'+
+      [25,50,100].map(function(q){return '<button type="button" class="inv-pct" data-pct="'+q+'">'+(q===100?'Tudo':q+'%')+'</button>';}).join('')+
+      '<button type="button" class="again inv-sell" data-st="'+st.id+'"'+dis+'>💹 Vender</button></div><div class="inv-prev" id="invSellPrev"></div>';
+  }
+  h+='<div class="send-coins-row"><input id="invQty" type="number" inputmode="numeric" min="1" step="1" value="'+esc(invQtyVal)+'" aria-label="Número de ações"><button type="button" class="inv-maxq" data-st="'+st.id+'">Máx</button><button type="button" class="inv-buy primary" data-st="'+st.id+'"'+dis+'>Comprar</button></div><div class="inv-prev" id="invQtyPrev"></div>'+
+    '<p class="sub"><small>Comissão de '+(INV_FEE*100).toFixed(1).replace('.',',')+'% em cada compra e venda. Máximo de '+invFmt(INV_CAP)+' 🪙 investidos por ativo. Próxima atualização em <b id="invCd">'+fmtDuration(INV_SLOT-(now%INV_SLOT))+'</b>. Investir em bolsa tem risco: podes perder dinheiro, e ativos como cripto e penny stocks podem cair mais de metade.</small></p>'+
+    invShareholdersHtml(st)+'</section>';
+
+  /* Carteira */
+  if(held.length){
+    h+='<section class="send-coins-box inv-box inv-held"><h3>As tuas posições</h3>';
+    held.forEach(function(x){var d=x.v-x.p.cost;h+='<div class="inv-mk" data-sel="'+x.st.id+'"><span class="ic">'+x.st.ico+'</span><div class="nm"><b>'+x.st.id+'</b> <small>'+invFmt(x.p.shares)+' ações · médio '+invPf(x.p.cost/x.p.shares)+'</small></div><div class="pr"><b>'+invFmt(x.v)+' 🪙</b><span class="'+(d>=0?'up':'down')+'">'+(d>=0?'+':'')+invFmt(d)+' ('+(x.p.cost>0?d/x.p.cost*100:0).toFixed(1)+'%)</span></div><span></span></div>';});
+    h+='</section>';
+  }
+  /* Notícias */
+  var news=invNewsList(slot);
+  h+='<section class="send-coins-box inv-box inv-newsbox"><h3>Notícias do mercado</h3>';
+  h+=news.length?news.map(function(n){return '<div class="inv-news"><span>'+n.ico+'</span><div>'+esc(n.t)+'<small> · há '+fmtDuration(Math.max(0,now-n.s*INV_SLOT))+'</small></div><b class="'+(n.up?'up':'down')+'">'+(n.up?'▲':'▼')+'</b></div>';}).join(''):'<p class="sub">Sem notícias relevantes nas últimas 48 horas.</p>';
+  h+='</section>';
+
+  /* Depósitos */
+  h+='<section class="send-coins-box inv-box inv-depbox"><h3>Depósito a prazo <small>'+invActive()+'/'+INV_MAX_DEP+'</small></h3><p class="sub"><small>Sem risco, mas com juros baixos: é a opção segura. Se levantares antes do fim, perdes os juros e pagas '+Math.round(INV_PEN*100)+'% de penalização.</small></p><div class="inv-terms">';
+  INV_TERMS.forEach(function(t){h+='<button type="button" class="inv-term'+(t.id===invTerm?' on':'')+'" data-term="'+t.id+'"><b>'+t.l+'</b><span>+'+String(t.pct).replace('.',',')+'%</span></button>';});
+  h+='</div><div class="send-coins-row"><input id="invAmt" type="number" inputmode="numeric" min="'+INV_MIN+'" max="'+INV_CAP+'" step="1" placeholder="Quantas moedas?" aria-label="Moedas a depositar" value="'+esc(invAmtVal)+'"><button type="button" id="invDepBtn"'+dis+'>Depositar</button></div><div class="inv-prev" id="invPrev"></div>';
   if(ids.length){
     h+='<div class="inv-list">';
     ids.forEach(function(id){
       var d=INV.deposits[id],ready=now>=d.end,gain=Math.floor(d.amt*d.pct/100);
-      h+='<div class="tr inv-row"><div><b>🏦 '+invFmt(d.amt)+' 🪙</b> <small>· '+(d.term==="1h"?"1 hora":d.term==="6h"?"6 horas":"24 horas")+' · +'+d.pct+'%</small><br><small>'+
+      h+='<div class="tr inv-row"><div><b>🏦 '+invFmt(d.amt)+' 🪙</b> <small>· '+invTermLbl(d)+' · +'+String(d.pct).replace('.',',')+'%</small><br><small>'+
         (ready?'✅ Pronto: recebes <b>'+invFmt(d.amt+gain)+' 🪙</b>':'⏳ Faltam <b data-inv-end="'+d.end+'">'+fmtDuration(d.end-now)+'</b> · no fim: '+invFmt(d.amt+gain)+' 🪙')+'</small></div>'+
-        '<button type="button" class="again inv-collect" data-id="'+esc(id)+'"'+dis+'>'+(ready?'💰 Recolher':'↩️ Levantar já')+'</button></div>';
+        '<button type="button" class="again inv-collect'+(ready?' rdy':'')+'" data-id="'+esc(id)+'"'+dis+'>'+(ready?'💰 Recolher':'↩️ Levantar já')+'</button></div>';
     });
     h+='</div>';
   }
   h+='</section>';
-
-  INV_STOCKS.forEach(function(st){
-    var price=invPrice(st,slot),prev=invPrice(st,slot-1),chg=((price-prev)/prev)*100,pos=INV.stocks[st.id],has=pos&&pos.shares>0;
-    h+='<section class="send-coins-box inv-box"><h3>'+st.ico+' '+esc(st.name)+' <small>('+st.id+')</small></h3>'+
-      '<div class="inv-price"><b>'+price+' 🪙</b><span class="'+(chg>=0?'up':'down')+'">'+(chg>=0?'▲ +':'▼ ')+chg.toFixed(1)+'%</span>'+invBadge(st,slot)+'</div>'+
-      '<div class="inv-ranges">'+INV_RANGES.map(function(r){return '<button type="button" class="inv-range'+(r.n===invRange?' on':'')+'" data-range="'+r.n+'">'+r.l+'</button>';}).join('')+'</div>'+
-      invChart(st,slot)+
-      (function(){var d=invStats(st,slot,288),c=((price-d.ago)/d.ago)*100;return '<div class="inv-stats"><span>24 h: <b class="'+(c>=0?'up':'down')+'">'+(c>=0?'+':'')+c.toFixed(1)+'%</b></span><span>mín <b>'+d.lo+'</b></span><span>máx <b>'+d.hi+'</b></span></div>';})()+
-      (function(){var pp=INV_MKT.p||0,pct=(invMult(pp)-1)*100;return '<p class="sub"><small>👥 <b>'+invFmt(Math.round(pp))+'</b> ações em circulação · procura: <b class="'+(pct>0.05?'up':'')+'">'+(pct>0.05?'+':'')+pct.toFixed(1)+'%</b> no preço. Quanto mais ações os jogadores compram, mais cara fica; se alguém vender muitas de uma vez, o preço cai para todos.</small></p>';})()+
-      invShareholdersHtml(st)+
-      '<p class="sub"><small>O preço muda de 5 em 5 minutos. Próxima atualização em <b id="invCd">'+fmtDuration(INV_SLOT-(now%INV_SLOT))+'</b>. Vender tem taxa de '+Math.round(INV_FEE*100)+'%. É um mercado arriscado: o preço pode disparar ou cair a pique, e em casos raros colapsa para perto de 0, por isso podes perder quase tudo o que investires.</small></p>';
-    if(has){
-      var net=invQuoteSell(st,slot,pos.shares),diff=net-pos.cost;
-      h+='<div class="tr inv-row"><div><b>'+pos.shares+' ações</b> <small>· investido '+invFmt(pos.cost)+' 🪙</small><br><small>Se vendesses agora: <b>'+invFmt(net)+' 🪙</b> (<span class="'+(diff>=0?'up':'down')+'">'+(diff>=0?'+':'')+invFmt(diff)+'</span>)</small></div>'+
-        '<button type="button" class="again inv-sell" data-st="'+st.id+'"'+dis+'>💹 Vender tudo</button></div>';
-    }
-    h+='<div class="send-coins-row"><input id="invQty" type="number" inputmode="numeric" min="1" step="1" value="'+esc(invQtyVal)+'" aria-label="Número de ações"><button type="button" class="inv-buy" data-st="'+st.id+'"'+dis+'>Comprar</button></div><div class="inv-prev" id="invQtyPrev"></div></section>';
-  });
   box.innerHTML=h;
 
-  var amtEl=$("invAmt"),qtyEl=$("invQty");
+  var amtEl=$("invAmt"),qtyEl=$("invQty"),selEl=$("invSellQty");
   function prevDep(){
     var a=Math.floor(Number(invAmtVal)),t=INV_TERMS.filter(function(x){return x.id===invTerm;})[0],p=$("invPrev");if(!p)return;
-    p.textContent=(a>=INV_MIN&&a<=INV_CAP)?'Depositas '+invFmt(a)+' 🪙 e no fim de '+t.l+' recebes '+invFmt(a+Math.floor(a*t.pct/100))+' 🪙 (+'+invFmt(Math.floor(a*t.pct/100))+').':'Escolhe um prazo e depositas entre '+INV_MIN+' e '+INV_CAP+' 🪙.';
+    p.textContent=(a>=INV_MIN&&a<=INV_CAP)?'Depositas '+invFmt(a)+' 🪙 e no fim de '+t.l+' recebes '+invFmt(a+Math.floor(a*t.pct/100))+' 🪙 (+'+invFmt(Math.floor(a*t.pct/100))+').':'Escolhe um prazo e deposita entre '+invFmt(INV_MIN)+' e '+invFmt(INV_CAP)+' 🪙.';
   }
   function prevQty(){
-    var q=Math.floor(Number(invQtyVal)),p=$("invQtyPrev"),st=INV_STOCKS[0];if(!p)return;
+    var q=Math.floor(Number(invQtyVal)),p=$("invQtyPrev");if(!p)return;
     var cost=q>0?invQuoteBuy(st,invSlotNow(),q):0;
-    p.textContent=q>0?'Custo: '+invFmt(cost)+' 🪙 (o preço sobe à medida que compras).':'';
+    p.textContent=q>0?'Custo: '+invFmt(cost)+' 🪙 (inclui comissão e o impacto da tua compra no preço).':'';
+  }
+  function prevSell(){
+    var q=Math.floor(Number(invSellVal)),p=$("invSellPrev");if(!p)return;
+    p.textContent=(q>0&&pos&&q<=pos.shares)?'Recebes ≈ '+invFmt(invQuoteSell(st,invSlotNow(),q))+' 🪙 (após comissão).':'';
   }
   if(amtEl)amtEl.oninput=function(){invAmtVal=amtEl.value;prevDep();};
   if(qtyEl)qtyEl.oninput=function(){invQtyVal=qtyEl.value;prevQty();};
-  prevDep();prevQty();
+  if(selEl)selEl.oninput=function(){invSellVal=selEl.value;prevSell();};
+  prevDep();prevQty();prevSell();
+  Array.prototype.forEach.call(box.querySelectorAll(".inv-mk"),function(b){b.onclick=function(){invSel=b.getAttribute("data-sel");invQtyVal="1";invSellVal="";renderInvest();};});
   Array.prototype.forEach.call(box.querySelectorAll(".inv-term"),function(b){b.onclick=function(){invTerm=b.getAttribute("data-term");renderInvest();};});
-  var dep=$("invDepBtn");if(dep)dep.onclick=invDeposit;
+  var depb=$("invDepBtn");if(depb)depb.onclick=invDeposit;
   Array.prototype.forEach.call(box.querySelectorAll(".inv-collect"),function(b){b.onclick=function(){invCollect(b.getAttribute("data-id"));};});
   Array.prototype.forEach.call(box.querySelectorAll(".inv-range"),function(b){b.onclick=function(){invRange=Number(b.getAttribute("data-range"));renderInvest();};});
   Array.prototype.forEach.call(box.querySelectorAll(".inv-buy"),function(b){b.onclick=function(){invBuy(b.getAttribute("data-st"));};});
   Array.prototype.forEach.call(box.querySelectorAll(".inv-sell"),function(b){b.onclick=function(){invSell(b.getAttribute("data-st"));};});
-  if((fid==="invAmt"||fid==="invQty")&&$(fid)){var f=$(fid);f.focus();try{var L=f.value.length;f.setSelectionRange(L,L);}catch(e){}}
+  Array.prototype.forEach.call(box.querySelectorAll(".inv-pct"),function(b){b.onclick=function(){if(!pos)return;invSellVal=String(Math.max(1,Math.floor(pos.shares*Number(b.getAttribute("data-pct"))/100)));renderInvest();};});
+  Array.prototype.forEach.call(box.querySelectorAll(".inv-maxq"),function(b){b.onclick=function(){
+    var unit=invQuoteBuy(st,invSlotNow(),1)||1,q=Math.max(1,Math.floor(Math.min(coins,INV_CAP-(pos?pos.cost:0))/unit));
+    while(q>1&&invQuoteBuy(st,invSlotNow(),q)>Math.min(coins,INV_CAP-(pos?pos.cost:0)))q--;
+    invQtyVal=String(q);renderInvest();};});
+  if((fid==="invAmt"||fid==="invQty"||fid==="invSellQty")&&$(fid)){var f=$(fid);f.focus();try{var L=f.value.length;f.setSelectionRange(L,L);}catch(e){}}
 }
 setInterval(refreshInvShareholders,30000);
 setInterval(function(){
@@ -10630,7 +11121,7 @@ setInterval(function(){
     var left=Number(el.getAttribute("data-inv-end"))-now;
     if(left<=0)redo=true;else el.textContent=fmtDuration(left);
   });
-  if(redo)renderInvest();
+  if(redo){invLoadMkts().then(renderInvest,renderInvest);}
 },1000);
 
 /* ===== 💬 BATE-PAPO 1 para 1 =====
@@ -10813,37 +11304,38 @@ setInterval(async function(){
   }catch(e){}
 },3000);
 
-/* Eventos globais: a Firebase avisa por streaming (EventSource) quando algo muda, em vez de 4 pedidos a cada 2,5 s.
-   Se o streaming falhar, volta automaticamente a perguntar de 2,5 em 2,5 s como antes. */
+/* Eventos globais: evitar 5 ligações EventSource permanentes por visitante.
+   No plano gratuito, essas ligações consomem rapidamente o limite simultâneo.
+   Consultar os pequenos nós de eventos a cada 30 segundos, apenas com a página visível. */
 (function(){
-  var watch=[["/feed/events",'?orderBy=%22%24key%22&limitToLast=5',refreshGlobalFeed],["/globalPackEvent","",pollGlobalPackEvent],["/stormEvent","",pollStormEvent],["/moneyRainEvent","",pollMoneyRainEvent],["/codeDropEvent","",pollCodeDropEvent]],live=0,n=0;
-  if(window.EventSource)watch.forEach(function(w){
-    try{
-      var es=new EventSource(DB+w[0]+".json"+w[1]),ok=false;
-      function up(){if(!ok){ok=true;live++;}w[2]();}
-      function down(){if(ok){ok=false;live--;}}
-      es.addEventListener("put",up);es.addEventListener("patch",up);
-      es.addEventListener("cancel",function(){down();es.close();});
-      es.addEventListener("auth_revoked",down);
-      es.onerror=down;
-    }catch(e){}
-  });
-  setInterval(function(){
-    n++;
-    if(live===watch.length&&n%12)return; /* com streaming ativo, só confirma de 30 em 30 s */
-    watch.forEach(function(w){w[2]();});
-  },2500);
+  var watch=[refreshGlobalFeed,pollGlobalPackEvent,pollStormEvent,pollMoneyRainEvent,pollCodeDropEvent];
+  function checkEvents(){
+    if(document.hidden||!ME)return;
+    watch.forEach(function(fn){try{fn();}catch(e){}});
+  }
+  setInterval(checkEvents,30000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)checkEvents();});
 })();
 
-/* Atualização automática */
+/* Atualização automática: reduzir leituras repetidas da conta e de /battles.
+   A verificação de defesas (que atualmente lê o ramo /battles inteiro) é separada
+   e limitada a uma execução a cada 2 minutos por separador. */
+var lastDefenseScanAt=0;
 setInterval(function(){
   if(!ME||rlBusy||document.hidden||$("ovR").classList.contains("on")||$("tm").classList.contains("on")||$("mgOv").classList.contains("on"))return;
-  sync().then(function(){render();if(curV==="Fusion")renderFusion();return syncIncomingDefenseLosses();}).then(function(){return checkRaidsOnMe();}).catch(function(){});
+  sync().then(function(){
+    render();
+    if(curV==="Fusion")renderFusion();
+    if(Date.now()-lastDefenseScanAt>=120000){
+      lastDefenseScanAt=Date.now();
+      return syncIncomingDefenseLosses();
+    }
+  }).then(function(){return checkRaidsOnMe();}).catch(function(){});
   refreshPresence();
   refreshBadge();
   if(curV==="Trades")loadTrades();
   if(curV==="Market"&&!bmBusy)loadMarket();
-},20000);
+},60000);
 
 window.addEventListener("pagehide",function(){
   clearPresence(true);
@@ -10853,7 +11345,7 @@ render();
 renderAdmin();
 ccLoad();setInterval(ccLoad,30000);
 setInterval(tick,1000);
-setInterval(function(){if(ME)syncTime().catch(function(){});},60000);
+setInterval(function(){if(ME)syncTime().catch(function(){});},300000);
 document.addEventListener("visibilitychange",function(){
   if(!document.hidden&&ME){
     writePresence();
@@ -10863,7 +11355,7 @@ document.addEventListener("visibilitychange",function(){
   }
 });
 /* ===== Menu por categorias ===== */
-var NAV_CATS=[["col","📒 Coleção",["Mine","Missions","Evolve","Fusion","Achv","Progress","Codes","Suggest","Advent"]],["cmb","⚔️ Combate",["Battle","Raid","Base","Tournaments","Ranking"]],["eco","💰 Economia",["Shop","Casino","Market","Invest"]],["soc","👥 Social",["Friends","Chat","Trades","Clans","Staff"]],["adm","🛡️ Administração",["Admin"]]];
+var NAV_CATS=[["col","📒 Coleção",["Mine","Missions","Evolve","Fusion","Achv","Progress","Codes","Suggest","Advent"]],["cmb","⚔️ Combate",["Battle","Raid","Base","Tournaments","Ranking"]],["eco","💰 Economia",["Shop","Casino","Cofre","Market","Invest"]],["soc","👥 Social",["Friends","Chat","Trades","Clans","Staff"]],["adm","🛡️ Administração",["Admin"]]];
 var navCat="col";
 function navCatOf(v){for(var i=0;i<NAV_CATS.length;i++)if(NAV_CATS[i][2].indexOf(v)>=0)return NAV_CATS[i][0];return null;}
 function navDraw(){
@@ -10965,6 +11457,7 @@ var SG_NEED=10,SG_DAYS=7,SG_MIN_CARDS=5,SG_REPORT_LIMIT=3,SG_PAGE=12,
     sgData=[],sgImgCache={},sgToken=0,sgNameV="",sgTitleV="",sgOkV=false;
 function applyCatalogOverrides(o){
   Object.keys(o||{}).forEach(function(id){var c=byId(Number(id)),v=o[id];if(!c||!v)return;
+    if(v.deleted===true){[CHARACTERS,typeof STANDARD_CHARACTERS!=="undefined"?STANDARD_CHARACTERS:[]].forEach(function(arr){for(var j=arr.length-1;j>=0;j--)if(arr[j]===c||Number(arr[j].id)===Number(id))arr.splice(j,1);});return;}
     if(v.n!==undefined)c.n=String(v.n);if(v.t!==undefined)c.t=String(v.t);if(v.p!==undefined)c.p=String(v.p);if(v.r&&RAR[v.r])c.r=v.r;if(v.creator!==undefined)c.creator=String(v.creator);
   });
 }
@@ -11436,6 +11929,9 @@ Array.prototype.forEach.call(document.querySelectorAll(".side-btns button"),func
    >>> Formato: {d:"AAAA-MM-DD",i:"emoji",t:"Título curto",x:"Explicação simples."}
    >>> Não te esqueças: sem isto, os jogadores não vêem o aviso de "NOVO". */
 var UPDATES=[
+  {d:"2026-12-12",i:"⚠️",t:"Aviso: base de dados cheia",x:"Ficámos sem espaço na base de dados. Quem puder contribuir pode fazê-lo na Loja, em Comprar moedas, para o site continuar em funcionamento. Obrigado!"},
+  {d:"2026-12-11",i:"📒",t:"Novo visual da Caderneta",x:"A parte de cima da Caderneta foi redesenhada: o pack, a mensagem, a contagem e o minigame ficaram lado a lado, e a pesquisa e os filtros dos cromos ficaram mais arrumados."},
+  {d:"2026-12-11",i:"💹",t:"Novo visual dos Investimentos",x:"A aba Investimentos foi redesenhada: o painel mostra o património total e como está repartido entre saldo, depósitos e ações, e o mercado, o gráfico, a compra e venda e os depósitos ficaram mais claros e fáceis de usar."},
   {d:"2026-12-10",i:"✏️",t:"Edição direta do catálogo",x:"O administrador pode editar nome, descrição, raridade, fotografia e criador de qualquer cromo diretamente na Gestão de cromos. As alterações ficam guardadas sem alterar o ID nem as coleções dos jogadores. Também podes sugerir cromos com qualquer raridade."},
   {d:"2026-12-10",i:"🧑‍💼",t:"Candidaturas à Staff",x:"Há uma nova aba Staff, na categoria Social, onde podes candidatar-te para a equipa: escolhes o cargo (Moderador, Suporte, Eventos e torneios ou Criador de conteúdo) e explicas porque queres ajudar. Acompanhas o estado da candidatura na própria aba e recebes um alerta quando o administrador decidir."},
   {d:"2026-12-10",i:"💶",t:"Comprar moedas com dinheiro real",x:"A Loja tem agora pacotes de moedas para comprar com dinheiro real: 1 € = 1 000 moedas, 2 € = 2 200, 5 € = 6 000, 10 € = 13 000 e 20 € = 28 000. Toca no preço para pagar com o valor já preenchido, ou escolhe MB WAY e fala com o Suporte. Depois de confirmado o pagamento, o administrador credita as moedas na tua conta."},
@@ -11756,7 +12252,7 @@ var UPDATES=[
       });
     }).catch(function(e){last=0;box.textContent="Não foi possível carregar a economia ("+((e&&e.message)||e)+"). Toca em Atualizar para tentar de novo.";});
   }
-  document.getElementById("ecoRefresh").onclick=function(){ecoLoad(true);};
+  var _er=sec.querySelector("#ecoRefresh");if(_er)_er.onclick=function(){ecoLoad(true);};
   new MutationObserver(function(){placeEconomyOverview();if(!va.hidden)ecoLoad();}).observe(va,{attributes:true,attributeFilter:["hidden"]});
   /* O painel dedicado pode ser criado depois deste script; tenta posicionar o relatório e carregar os dados ao abrir a Administração. */
   new MutationObserver(function(){placeEconomyOverview();}).observe(adm,{childList:true,subtree:true});
